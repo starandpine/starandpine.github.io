@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Hourly Rate Calculator (After Tax &amp; Expenses) — RatePuffin</title>
+  <meta name="description" content="Find the hourly and project rate you need to hit your take-home pay goal. Includes taxes, business expenses, unpaid admin time and a safety buffer.">
+  <link rel="canonical" href="https://starandpine.github.io/freelance-rate.html">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RatePuffin">
+  <meta property="og:title" content="Freelance Hourly Rate Calculator — RatePuffin">
+  <meta property="og:description" content="Start from the take-home pay you want and get the hourly and project rate that covers taxes, expenses and unpaid time.">
+  <meta property="og:url" content="https://starandpine.github.io/freelance-rate.html">
+  <meta property="og:image" content="https://starandpine.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rp-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <!-- Google AdSense: after your site is approved, paste the AdSense loader script here. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Freelance Rate Calculator",
+        "url": "https://starandpine.github.io/freelance-rate.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate my freelance hourly rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with your yearly take-home goal, add a safety buffer, divide by one minus your tax rate, then add business expenses. Divide that required revenue by your billable hours per year (hours per week x billable share x weeks worked)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as non-billable time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anything you cannot invoice a client for: admin and email, proposals and quoting, invoicing and chasing payments, marketing, learning, bookkeeping and time between projects. Many freelancers can bill 50 to 70 percent of the hours they work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What tax rate should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your country, income and deductions. Many US freelancers set aside roughly 25 to 35 percent for federal income tax and self-employment tax; other countries differ. The calculator applies the tax rate to profit after business expenses, so it assumes expenses are tax-deductible. Confirm your rate with a tax professional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I add a profit buffer on top of my take-home goal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A buffer of 10 to 20 percent covers slow months, late payments, price increases and equipment replacement. It is the difference between a rate that works in a good month and one that survives a quiet quarter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I charge by the hour or by the project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use your hourly rate as the floor. For fixed-price projects, estimate the hours honestly, multiply by your rate, and add room for revisions and scope changes. Check the effective hourly rate of a quote before you send it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="RatePuffin home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+          <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+          <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+          <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+          <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+        </svg>
+        <span class="brand-name">Rate<span>Puffin</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="hourly-to-salary.html">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" aria-current="page">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Freelance Rate Calculator</span></li>
+          </ol>
+        </nav>
+        <h1>Freelance Rate Calculator</h1>
+        <p class="lead">Start from the take-home pay you actually want. Add tax, business expenses and the unpaid hours every freelancer has, and get an hourly rate and project price that cover all of it.</p>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container">
+        <p class="callout"><strong>JavaScript is turned off.</strong> The calculator on this page needs JavaScript to run. The formula, worked example and answers below still explain the math, and no data is sent anywhere either way.</p>
+      </div>
+    </noscript>
+
+    <section class="calc-section" aria-labelledby="calc-heading">
+      <div class="container">
+        <h2 id="calc-heading" class="sr-only">Freelance rate calculator</h2>
+        <div class="calc-grid">
+          <form class="panel" id="freelance-form" data-calc="freelance" novalidate>
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
+              Your inputs
+            </h3>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-net">Take-home pay goal / year</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix" data-currency-symbol>$</span>
+                  <input id="f-net" type="number" inputmode="decimal" min="0" step="500" value="60000">
+                </div>
+                <span class="hint">What you want to keep after tax.</span>
+              </div>
+              <div class="field">
+                <label for="f-currency">Currency</label>
+                <select id="f-currency" data-currency-group="freelance">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — Euro (€)</option>
+                  <option value="GBP">GBP — British pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="SGD">SGD — Singapore dollar ($)</option>
+                </select>
+                <span class="hint">Only changes the symbol shown.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-tax">Tax rate</label>
+                <div class="input-wrap has-suffix">
+                  <input id="f-tax" type="number" inputmode="decimal" min="0" max="89" step="0.5" value="30">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="hint">Applied to profit after expenses.</span>
+              </div>
+              <div class="field">
+                <label for="f-expenses">Business expenses / year</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix" data-currency-symbol>$</span>
+                  <input id="f-expenses" type="number" inputmode="decimal" min="0" step="100" value="6000">
+                </div>
+                <span class="hint">Software, insurance, equipment, fees.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-buffer">Safety buffer</label>
+                <div class="input-wrap has-suffix">
+                  <input id="f-buffer" type="number" inputmode="decimal" min="0" max="200" step="1" value="10">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="hint">Covers slow months and late payments.</span>
+              </div>
+              <div class="field">
+                <label for="f-weeks">Weeks worked / year</label>
+                <input id="f-weeks" type="number" inputmode="decimal" min="1" max="52" step="1" value="48">
+                <span class="hint">52 minus your weeks off and holidays.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-total-hours">Working hours / week</label>
+                <input id="f-total-hours" type="number" inputmode="decimal" min="1" max="112" step="1" value="40">
+                <span class="hint">All hours at work, billable or not.</span>
+              </div>
+              <div class="field">
+                <label for="f-billable-pct">Billable share of time</label>
+                <div class="input-wrap has-suffix">
+                  <input id="f-billable-pct" type="number" inputmode="decimal" min="1" max="100" step="1" value="65">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="hint">50–70% is typical once admin and sales are counted.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-project-hours">Typical project length (hours)</label>
+              <div class="input-wrap has-suffix">
+                <input id="f-project-hours" type="number" inputmode="decimal" min="0" step="1" value="20">
+                <span class="input-suffix">h</span>
+              </div>
+              <span class="hint">Optional — used to show a sample project quote.</span>
+            </div>
+
+            <p class="form-error" id="f-error" role="alert" hidden></p>
+          </form>
+
+          <section class="panel panel-result is-sticky" aria-labelledby="f-result-heading">
+            <h3 class="panel-title" id="f-result-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 2 5-6"/></svg>
+              Your result
+            </h3>
+            <div class="result-primary">
+              <span class="result-label" id="f-primary-label">Recommended hourly rate</span>
+              <strong class="result-value" id="f-primary-value">—</strong>
+              <p class="result-sub" id="f-primary-sub"></p>
+            </div>
+            <div class="stat-grid" id="f-stats"></div>
+            <ul class="breakdown" id="f-breakdown" aria-label="How the annual revenue target is built"></ul>
+            <p class="result-meta" id="f-meta"></p>
+            <div class="copy-row">
+              <button class="btn btn-secondary btn-sm" type="button" id="f-copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-copy-label>Copy results</span>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="reset" form="freelance-form">Reset to defaults</button>
+            </div>
+            <p class="copy-status" id="f-copy-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="guide-heading">
+      <div class="container content-wrap prose">
+        <h2 id="guide-heading">How your freelance rate is built</h2>
+        <p>Most freelancers set their rate by looking at what other people charge, then quietly resenting it six months later. A more reliable method works in the opposite direction: start from the life you want, add the costs and time that your rate has to carry, and arrive at the minimum you can afford to charge.</p>
+        <p>This calculator does that in five steps: your take-home goal, a safety buffer, tax, business expenses, and finally the billable hours you can realistically sell in a year.</p>
+
+        <h3>Step by step</h3>
+        <ol>
+          <li><strong>Take-home goal.</strong> The amount you want to keep in your pocket after tax in a year. Use a real budget, not a round number you like the sound of.</li>
+          <li><strong>Safety buffer.</strong> Freelance income is uneven. A 10–20% buffer covers slow months, late invoices, price rises and replacing equipment without dipping into savings.</li>
+          <li><strong>Tax.</strong> Divide the buffered amount by <code>1 − tax rate</code> so the tax you owe is included in the revenue you have to earn. The calculator applies tax to profit after business expenses.</li>
+          <li><strong>Business expenses.</strong> Software, insurance, equipment, accounting, bank and payment fees, training — anything you spend to do the work.</li>
+          <li><strong>Billable hours.</strong> Not every working hour can be invoiced. Admin, email, proposals, marketing, bookkeeping and learning eat a large share of the week, so multiply your working hours by the share you can realistically bill and by the weeks you actually work.</li>
+        </ol>
+
+        <h3>The formula</h3>
+        <pre class="formula"><code>net with buffer       = take-home goal × (1 + buffer %)
+pre-tax profit        = net with buffer ÷ (1 − tax %)
+required annual revenue = pre-tax profit + business expenses
+
+billable hours/week   = working hours/week × billable share
+billable hours/year   = billable hours/week × weeks worked
+
+hourly rate           = required annual revenue ÷ billable hours/year
+day rate (8 h)        = hourly rate × 8
+project quote         = hourly rate × estimated project hours
+effective desk rate   = required annual revenue ÷ all working hours in the year</code></pre>
+
+        <h3>A worked example</h3>
+        <p>Say you want to take home <strong>$60,000</strong>, expect a <strong>30% tax rate</strong>, spend <strong>$6,000 a year</strong> on software and insurance, want a <strong>10% buffer</strong>, work <strong>40 hours a week</strong> with <strong>65% billable</strong>, and plan to work <strong>48 weeks</strong>.</p>
+        <ul>
+          <li>Take-home plus buffer: $60,000 × 1.10 = <strong>$66,000</strong></li>
+          <li>Pre-tax profit needed: $66,000 ÷ 0.70 = <strong>$94,285.71</strong></li>
+          <li>Tax set aside: <strong>$28,285.71</strong></li>
+          <li>Required annual revenue: $94,285.71 + $6,000 = <strong>$100,285.71</strong></li>
+          <li>Billable hours: 40 × 65% × 48 = <strong>1,248 hours</strong></li>
+          <li>Recommended hourly rate: $100,285.71 ÷ 1,248 = <strong>$80.36</strong></li>
+          <li>Day rate (8 billable hours): <strong>$642.86</strong> · 20-hour project: <strong>$1,607.14</strong></li>
+        </ul>
+        <p>The last number to look at is the effective desk rate: $100,285.71 spread across all 1,920 hours you work (including admin) is <strong>$52.23 an hour</strong>. Every non-billable hour costs you that much, which is why cutting admin time raises your take-home just as surely as raising your rate does.</p>
+
+        <h3>What counts as non-billable time?</h3>
+        <p>Non-billable time is real work that no client pays for directly: answering email, writing proposals and quotes, invoicing and chasing payments, marketing and networking, bookkeeping, learning new tools, and the gaps between projects. Surveys of freelancers usually find that 50–70% of working time is billable; the exact share depends on your field. If you are new to freelancing, start at 50% and raise it as you build a client base and repeatable processes.</p>
+
+        <div class="callout">
+          <p><strong>An important assumption:</strong> business expenses are treated as tax-deductible, so tax is applied only to profit (revenue minus expenses). If you are not able to deduct an expense, or your tax situation includes different rules, adjust the tax rate or expenses so the result matches.</p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I calculate my freelance hourly rate?</summary>
+            <p>Start with your yearly take-home goal, add a safety buffer, divide by one minus your tax rate, then add business expenses. Divide that required revenue by your billable hours per year (hours per week × billable share × weeks worked).</p>
+          </details>
+          <details>
+            <summary>What counts as non-billable time?</summary>
+            <p>Anything you cannot invoice a client for: admin and email, proposals and quoting, invoicing and chasing payments, marketing, learning, bookkeeping and time between projects. Many freelancers can bill 50–70% of the hours they work.</p>
+          </details>
+          <details>
+            <summary>What tax rate should I use?</summary>
+            <p>It depends on your country, income and deductions. Many US freelancers set aside roughly 25–35% for federal income tax and self-employment tax; other countries differ. The calculator applies the tax rate to profit after business expenses, so it assumes expenses are tax-deductible. Confirm your rate with a tax professional.</p>
+          </details>
+          <details>
+            <summary>Should I add a profit buffer on top of my take-home goal?</summary>
+            <p>A buffer of 10–20% covers slow months, late payments, price increases and equipment replacement. It is the difference between a rate that works in a good month and one that survives a quiet quarter.</p>
+          </details>
+          <details>
+            <summary>Should I charge by the hour or by the project?</summary>
+            <p>Use your hourly rate as the floor. For fixed-price projects, estimate the hours honestly, multiply by your rate, and add room for revisions and scope changes. Check the effective hourly rate of a quote before you send it: a project that takes 30 hours at a $1,500 price is $50 an hour, whether you called it a “package” or not.</p>
+          </details>
+        </div>
+
+        <h2 id="related">Related calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="hourly-to-salary.html">
+            <span class="tool-icon tool-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <h3>Hourly ↔ Salary Converter</h3>
+              <p>Compare your freelance rate with an equivalent salaried job.</p>
+              <span class="card-link">Open calculator
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="related-card" href="margin-markup.html">
+            <span class="tool-icon tool-icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div>
+              <h3>Margin vs Markup &amp; Discount</h3>
+              <p>Sell products or resold services? Check the margin you really keep.</p>
+              <span class="card-link">Open calculator
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="RatePuffin home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+              <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+              <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+              <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+              <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+            </svg>
+            <span class="brand-name">Rate<span>Puffin</span></span>
+          </a>
+          <p>Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+        </div>
+        <div>
+          <h2 class="footer-title">Calculators</h2>
+          <ul class="footer-links">
+            <li><a href="hourly-to-salary.html">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html">Margin vs Markup &amp; Discount</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Company</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RatePuffin. All rights reserved.</span>
+        <span>Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
