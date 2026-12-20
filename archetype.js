@@ -315,6 +315,7 @@
     'arch.hero.badge3': { en: 'Shareable result card', ko: '공유 가능한 결과 카드' },
 
     // Dynamic UI
+    'arch.ui.h2': { en: 'Money personality quick test', ko: '머니 성향 간단 테스트' },
     'arch.ui.introTitle': { en: 'Which money personality are you?', ko: '당신은 어떤 머니 성향일까요?' },
     'arch.ui.introP': {
       en: 'Answer seven everyday money questions honestly — there are no wrong answers. Each choice adds points to one or two of six archetypes; the highest total is your type, and the next two show your mix.',

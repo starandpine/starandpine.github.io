@@ -25,6 +25,7 @@
     },
     'quiz.crumb': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
     'quiz.h1': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
+    'quiz.h2': { en: "Today's Daily Finance & Logic Quiz", ko: '오늘의 금융·논리 퀴즈' },
     'quiz.lead': {
       en: "Five fresh questions on money, markets and logic — one from each category, every single day. Play in under two minutes, then copy your emoji score grid and challenge a friend.",
       ko: '돈과 시장, 논리에 관한 새로운 5문제가 매일 하나씩 카테고리별로 나옵니다. 2분이면 끝나고, 이모지 점수 그리드를 복사해 친구에게 도전장을 보내 보세요.'
