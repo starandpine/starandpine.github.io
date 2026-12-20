@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="arch.meta.title">Money Personality Test — Global Financial Archetype Quiz | RatePuffin</title>
+  <meta name="description" content="Discover your money personality with RatePuffin's free Global Financial Archetype Test: 7 quick questions, six archetypes and a shareable result card. No sign-up.">
+  <link rel="canonical" href="https://starandpine.github.io/money-personality-test.html">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RatePuffin">
+  <meta property="og:title" content="Money Personality Test — Global Financial Archetype Quiz | RatePuffin">
+  <meta property="og:description" content="Seven quick questions reveal your money personality — one of six financial archetypes — with a shareable result card.">
+  <meta property="og:url" content="https://starandpine.github.io/money-personality-test.html">
+  <meta property="og:image" content="https://starandpine.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rp-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="archetype.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038725310357440" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Global Financial Archetype Test",
+        "url": "https://starandpine.github.io/money-personality-test.html",
+        "description": "A free seven-question money personality quiz that reveals one of six financial archetypes, with a shareable result card and a top-three money mix.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "ko"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "RatePuffin", "url": "https://starandpine.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Global Financial Archetype Test?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a free, seven-question money personality quiz from RatePuffin. Each answer adds points to one or more of six financial archetypes — Vault Keeper, Growth Navigator, Deal Hunter, Experience Curator, Income Architect and Calm Minimalist — and the test ends with a shareable result card showing your main type and your top-three mix." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the test take, and is it really seven questions?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is exactly seven multiple-choice questions with four options each, and most people finish in about two minutes. You can go back to change an earlier answer before the result appears." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the test free, and do I need an account?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The test is completely free and needs no sign-up, email address or login. The site is supported by advertising, which is why you may see ads on page load." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a money personality test scientifically accurate?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No — and this one does not claim to be a psychological assessment. It is a light reflection tool inspired by common personal-finance habits. Treat the result as a fun conversation starter and a prompt to review your spending, saving and investing choices, not as professional advice or a fixed label." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you store my answers or results?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No answers are sent to any server. The scoring runs entirely in your browser with local JavaScript, and your latest answers are saved only in your browser's local storage so a refresh keeps your result. Choosing Retake test or clearing site data removes them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share my result with friends?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the seventh question, press Copy Result to copy a short text with your archetype and mix, or press Share to use your device's share sheet. Both include the free test link so friends can find their own type." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://starandpine.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Global Financial Archetype Test", "item": "https://starandpine.github.io/money-personality-test.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="RatePuffin home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+          <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+          <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+          <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+          <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+        </svg>
+        <span class="brand-name">Rate<span>Puffin</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="hourly-to-salary.html" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
+          <li><a class="nav-link" href="money-personality-test.html" aria-current="page" data-i18n="nav.archetype">Archetype Test</a></li>
+          <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to Korean" title="한국어로 보기">
+          <span data-lang-label>KO</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html" data-i18n="langNote.home">Home</a></li>
+            <li><span aria-current="page" data-i18n="arch.crumb">Global Financial Archetype Test</span></li>
+          </ol>
+        </nav>
+        <h1 data-i18n="arch.h1">Global Financial Archetype Test</h1>
+        <p class="lead" data-i18n="arch.lead">Seven quick questions reveal how you spend, save and think about money — and which of six financial archetypes fits you best. About two minutes, free, and nothing you answer leaves your browser.</p>
+        <ul class="chip-row">
+          <li class="chip" data-i18n="arch.hero.badge1">7 questions</li>
+          <li class="chip" data-i18n="arch.hero.badge2">About 2 minutes</li>
+          <li class="chip" data-i18n="arch.hero.badge3">Shareable result card</li>
+        </ul>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container">
+        <p class="callout"><strong>JavaScript is turned off.</strong> The test needs JavaScript to run. You can still read about the six archetypes and the FAQ below, and no data is sent anywhere either way.</p>
+      </div>
+    </noscript>
+
+    <section class="game-section" aria-labelledby="test-heading">
+      <div class="container">
+        <h2 id="test-heading" class="sr-only">Money personality quick test</h2>
+        <div class="game-shell" id="archetype-app">
+          <div class="game-card">
+            <p style="margin:0">Loading the test…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="guide-heading">
+      <div class="container content-wrap prose">
+        <h2 id="guide-heading" data-i18n="arch.what.title">What is a financial archetype?</h2>
+        <p data-i18n="arch.what.p">A financial archetype — also called a money personality — is a short label for the habits and attitudes that shape how you earn, spend, save and invest. Your archetype is not a fixed destiny or a diagnosis. It is a mirror: once you can name your default pattern, you can keep what works and add the one habit your type usually misses.</p>
+
+        <h2 data-i18n="arch.six.title">The six money personalities at a glance</h2>
+        <p data-i18n="arch.six.p">Most people recognise a little of themselves in several types — that is why the result shows your top three as a mix.</p>
+        <div class="arch-grid">
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">🏦</div>
+            <h3 data-i18n="arch.vault.name">The Vault Keeper</h3>
+            <p data-i18n="arch.vault.short">Security first: you sleep well because your safety net is real.</p>
+          </div>
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">🧭</div>
+            <h3 data-i18n="arch.navigator.name">The Growth Navigator</h3>
+            <p data-i18n="arch.navigator.short">You play the long game and let compounding do the heavy lifting.</p>
+          </div>
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">🏷️</div>
+            <h3 data-i18n="arch.hunter.name">The Deal Hunter</h3>
+            <p data-i18n="arch.hunter.short">You never pay full price for anything — and you know exactly why.</p>
+          </div>
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">✈️</div>
+            <h3 data-i18n="arch.curator.name">The Experience Curator</h3>
+            <p data-i18n="arch.curator.short">You invest in memories, stories and the life you are living now.</p>
+          </div>
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">🛠️</div>
+            <h3 data-i18n="arch.architect.name">The Income Architect</h3>
+            <p data-i18n="arch.architect.short">You do not just budget money — you build ways to make more of it.</p>
+          </div>
+          <div class="arch-card">
+            <div class="emoji" aria-hidden="true">🌿</div>
+            <h3 data-i18n="arch.minimalist.name">The Calm Minimalist</h3>
+            <p data-i18n="arch.minimalist.short">You buy less, choose carefully and keep money simple.</p>
+          </div>
+        </div>
+
+        <h2 data-i18n="arch.how.title">How the test works and how it is scored</h2>
+        <p data-i18n="arch.how.p">The test asks seven multiple-choice questions about everyday money decisions: a windfall, groceries, investing, buying something for yourself, advice to a friend, spare time and the habit you would be proudest of in ten years.</p>
+        <ol class="arch-list">
+          <li data-i18n="arch.how.li1">Each answer adds 1–2 points to one or two archetypes out of the six.</li>
+          <li data-i18n="arch.how.li2">The archetype with the highest total becomes your result; the next two highest form your money mix.</li>
+          <li data-i18n="arch.how.li3">The whole calculation is a few lines of local JavaScript. No answers are sent to a server, no AI API is called, and your last result is stored only in your browser's local storage.</li>
+        </ol>
+
+        <h2 data-i18n="arch.use.title">How to use your result</h2>
+        <ul class="arch-list">
+          <li data-i18n="arch.use.li1">Keep the strength: the trait in your result that already works — for example automatic saving, long-term patience or careful comparison — is worth protecting.</li>
+          <li data-i18n="arch.use.li2">Add the habit: try the “one habit to try” on your card for a month and see how it feels before adding more.</li>
+          <li data-i18n="arch.use.li3">Blend with a friend or partner: comparing two money personalities is a quick way to spot where a shared budget needs a rule.</li>
+        </ul>
+
+        <h2 id="faq" data-i18n="arch.faq.title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary data-i18n="arch.faq.q1">What is the Global Financial Archetype Test?</summary>
+            <p data-i18n="arch.faq.a1">It is a free, seven-question money personality quiz from RatePuffin. Each answer adds points to one or more of six financial archetypes — Vault Keeper, Growth Navigator, Deal Hunter, Experience Curator, Income Architect and Calm Minimalist — and the test ends with a shareable result card showing your main type and your top-three mix.</p>
+          </details>
+          <details>
+            <summary data-i18n="arch.faq.q2">How long does the test take, and is it really seven questions?</summary>
+            <p data-i18n="arch.faq.a2">Yes, it is exactly seven multiple-choice questions with four options each, and most people finish in about two minutes. You can go back to change an earlier answer before the result appears.</p>
+          </details>
+          <details>
+            <summary data-i18n="arch.faq.q3">Is the test free, and do I need an account?</summary>
+            <p data-i18n="arch.faq.a3">The test is completely free and needs no sign-up, email address or login. The site is supported by advertising, which is why you may see ads on page load.</p>
+          </details>
+          <details>
+            <summary data-i18n="arch.faq.q4">Is a money personality test scientifically accurate?</summary>
+            <p data-i18n="arch.faq.a4">No — and this one does not claim to be a psychological assessment. It is a light reflection tool inspired by common personal-finance habits. Treat the result as a fun conversation starter and a prompt to review your spending, saving and investing choices, not as professional advice or a fixed label.</p>
+          </details>
+          <details>
+            <summary data-i18n="arch.faq.q5">Do you store my answers or results?</summary>
+            <p data-i18n="arch.faq.a5">No answers are sent to any server. The scoring runs entirely in your browser with local JavaScript, and your latest answers are saved only in your browser's local storage so a refresh keeps your result. Choosing Retake test or clearing site data removes them.</p>
+          </details>
+          <details>
+            <summary data-i18n="arch.faq.q6">Can I share my result with friends?</summary>
+            <p data-i18n="arch.faq.a6">Yes. After the seventh question, press Copy Result to copy a short text with your archetype and mix, or press Share to use your device's share sheet. Both include the free test link so friends can find their own type.</p>
+          </details>
+        </div>
+
+        <h2 id="related" data-i18n="arch.ui.related">Related free tools</h2>
+        <div class="related-grid">
+          <a class="related-card" href="daily-finance-quiz.html">
+            <span class="tool-icon tool-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 9.5h7M8.5 13h4M8.5 16.5h2.5"/><path d="m15.5 15 1.2 1.2 2-2.4"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</h3>
+              <p data-i18n="arch.rel.p1">Play today's five-question finance and logic quiz.</p>
+              <span class="card-link"><span data-i18n="arch.rel.l1">Play today's quiz</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="related-card" href="margin-markup.html">
+            <span class="tool-icon tool-icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.margin">Margin vs Markup &amp; Discount</h3>
+              <p data-i18n="arch.rel.p2">See gross margin, markup and what a discount really does.</p>
+              <span class="card-link"><span data-i18n="arch.rel.l2">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="RatePuffin home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+              <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+              <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+              <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+              <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+            </svg>
+            <span class="brand-name">Rate<span>Puffin</span></span>
+          </a>
+          <p data-i18n="footer.brand">Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.tools">Tools</h2>
+          <ul class="footer-links">
+            <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
+            <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.company">Company</h2>
+          <ul class="footer-links">
+            <li><a href="about.html" data-i18n="footer.about">About</a></li>
+            <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 RatePuffin. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

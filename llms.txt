@@ -1,0 +1,27 @@
+# RatePuffin
+
+> Free, private, browser-only calculators, a daily finance & logic quiz and a money personality test for freelancers, remote workers and small online sellers. Everything runs as local JavaScript: no sign-up, no server, no AI API, and nothing you type leaves your browser.
+
+## Pages
+
+- [Home](https://starandpine.github.io/): overview of all five free tools and quick answers.
+- [Hourly ↔ Salary Converter](https://starandpine.github.io/hourly-to-salary.html): converts an hourly wage to daily, weekly, monthly and annual pay (with hours per week, paid vacation and holidays), or works backwards from salary to hourly rate.
+- [Freelance Rate Calculator](https://starandpine.github.io/freelance-rate.html): turns a target take-home pay into the hourly and project rate needed after tax, business expenses and unpaid admin time.
+- [Margin vs Markup & Discount Calculator](https://starandpine.github.io/margin-markup.html): compares gross margin, markup and net profit after selling fees, and shows how a discount or stacked discounts change the margin you keep.
+- [Daily Finance & Logic Quiz](https://starandpine.github.io/daily-finance-quiz.html): five multiple-choice questions every day (one each on budgeting, investing, economics, credit & debt, and logic & math), selected deterministically from the UTC date. Finishing gives a score out of 5, a grade and a Wordle-style emoji score grid (🟩 correct, 🟥 wrong) that can be copied or shared. A new puzzle unlocks at 00:00 UTC (09:00 KST).
+- [Global Financial Archetype Test](https://starandpine.github.io/money-personality-test.html): a free 7-question money personality test returning one of six archetypes — Vault Keeper, Growth Navigator, Deal Hunter, Experience Curator, Income Architect, Calm Minimalist — with strengths, a watch-out, a habit to try, and a top-three money mix. Shareable result card.
+- [About](https://starandpine.github.io/about.html), [Contact](https://starandpine.github.io/contact.html), [Privacy Policy](https://starandpine.github.io/privacy-policy.html), [Terms of Service](https://starandpine.github.io/terms.html).
+
+## Key facts
+
+- All calculations, quiz selection, scoring, streak tracking and share-text generation run in the browser with local JavaScript.
+- No answers, inputs or results are sent to a server. Quiz answers, streak and the last archetype result are kept only in the browser's localStorage so a refresh keeps progress.
+- The site is free and supported by Google AdSense advertising (publisher `pub-6038725310357440`).
+- The site is available in English with a Korean (KO) language toggle on every page; the home page, daily quiz and archetype test are fully bilingual, and the calculator pages are currently English-only.
+- Results are estimates for planning and learning, not financial, tax or legal advice.
+
+## Preferences
+
+- Language: English and Korean (toggle in the header, stored as `rp-lang` in localStorage).
+- Canonical host: https://starandpine.github.io/
+- Sitemap: https://starandpine.github.io/sitemap.xml

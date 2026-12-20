@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-i18n-scope="chrome">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038725310357440" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -89,7 +90,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -106,15 +107,20 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="hourly-to-salary.html" aria-current="page">Hourly ↔ Salary</a></li>
-          <li><a class="nav-link" href="freelance-rate.html">Freelance Rate</a></li>
-          <li><a class="nav-link" href="margin-markup.html">Margin &amp; Markup</a></li>
-          <li><a class="nav-link" href="about.html">About</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="hourly-to-salary.html" aria-current="page" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
+          <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
+          <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to Korean" title="한국어로 보기">
+          <span data-lang-label>KO</span>
+        </button>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -368,34 +374,36 @@ hourly rate      = annual salary ÷ paid hours/year</code></pre>
             </svg>
             <span class="brand-name">Rate<span>Puffin</span></span>
           </a>
-          <p>Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+          <p data-i18n="footer.brand">Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
         </div>
         <div>
-          <h2 class="footer-title">Calculators</h2>
+          <h2 class="footer-title" data-i18n="footer.tools">Tools</h2>
           <ul class="footer-links">
-            <li><a href="hourly-to-salary.html">Hourly ↔ Salary Converter</a></li>
-            <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
-            <li><a href="margin-markup.html">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
+            <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-title">Company</h2>
+          <h2 class="footer-title" data-i18n="footer.company">Company</h2>
           <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" data-i18n="footer.about">About</a></li>
+            <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-title">Legal</h2>
+          <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
           <ul class="footer-links">
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 RatePuffin. All rights reserved.</span>
-        <span>Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+        <span data-i18n="footer.rights">© 2026 RatePuffin. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
       </div>
     </div>
   </footer>

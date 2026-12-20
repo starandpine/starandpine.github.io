@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RatePuffin — Free Freelance &amp; Remote Work Calculators</title>
-  <meta name="description" content="Free, private calculators for freelancers and remote workers: hourly-to-salary, freelance rate, and margin vs markup — with formulas and examples.">
+  <title data-i18n="meta.home.title">RatePuffin — Free Freelance &amp; Remote Work Calculators</title>
+  <meta name="description" content="Free, private browser tools for freelancers: hourly-to-salary, freelance rate and margin calculators, a daily finance quiz and a money personality test. No sign-up.">
   <link rel="canonical" href="https://starandpine.github.io/">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RatePuffin">
   <meta property="og:title" content="RatePuffin — Free Freelance &amp; Remote Work Calculators">
-  <meta property="og:description" content="Free, private calculators for freelancers and remote workers: hourly-to-salary, freelance rate, and margin vs markup.">
+  <meta property="og:description" content="Free, private calculators for freelancers and remote workers: hourly-to-salary, freelance rate, and margin vs markup — plus a daily finance quiz and a money personality test.">
   <meta property="og:url" content="https://starandpine.github.io/">
   <meta property="og:image" content="https://starandpine.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,20 +26,61 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038725310357440" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "RatePuffin",
-    "url": "https://starandpine.github.io/",
-    "description": "Free, private browser-based calculators for freelancers and remote workers.",
-    "inLanguage": "en"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "RatePuffin",
+        "url": "https://starandpine.github.io/",
+        "description": "Free, private browser-based calculators, daily quizzes and quick tests for freelancers and remote workers.",
+        "inLanguage": ["en", "ko"],
+        "publisher": { "@type": "Organization", "name": "RatePuffin", "url": "https://starandpine.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are the calculators really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every calculator and guide on RatePuffin is free to use without an account or email address. The site is supported by advertising, which is why you may see ads on page load." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you store the numbers I enter?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The calculators run entirely in your browser using local JavaScript. The figures you type are used only to draw the result on your screen and are never transmitted to our servers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I rely on the results for tax or legal decisions?",
+            "acceptedAnswer": { "@type": "Answer", "text": "RatePuffin gives estimates for planning and learning. Tax rules, deductions and contract terms differ by country and by person, so treat the results as a starting point and confirm important figures with a qualified accountant or tax professional." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share or cite a calculator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — link to the page you used and cite RatePuffin. Please do not copy the calculators or guides in full onto another site; see the Terms of Service for details." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Daily Finance & Logic Quiz?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a free daily quiz with five multiple-choice questions — one each on budgeting, investing, economics, credit and logic. Everyone gets the same puzzle for the day (UTC date), and when you finish you can copy an emoji score grid to share." }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the Money Personality Test?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a quick seven-question reflection tool, not a psychological or financial assessment. Use the result as a fun starting point for thinking about your spending, saving and investing habits — not as professional advice." }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -56,15 +97,20 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="hourly-to-salary.html">Hourly ↔ Salary</a></li>
-          <li><a class="nav-link" href="freelance-rate.html">Freelance Rate</a></li>
-          <li><a class="nav-link" href="margin-markup.html">Margin &amp; Markup</a></li>
-          <li><a class="nav-link" href="about.html">About</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="hourly-to-salary.html" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
+          <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
+          <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to Korean" title="한국어로 보기">
+          <span data-lang-label>KO</span>
+        </button>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -81,33 +127,33 @@
       <div class="container hero-inner">
         <p class="eyebrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>
-          Freelancer &amp; Remote Work Toolkit
+          <span data-i18n="home.eyebrow">Freelancer &amp; Remote Work Toolkit</span>
         </p>
-        <h1>Do the awkward money math in 30 seconds.</h1>
-        <p class="lead">RatePuffin turns your hourly rate, take-home goal and product costs into numbers you can actually charge. No sign-up, no spreadsheets — and nothing you type leaves your browser.</p>
+        <h1 data-i18n="home.h1">Do the awkward money math in 30 seconds.</h1>
+        <p class="lead" data-i18n="home.lead">RatePuffin turns your hourly rate, take-home goal and product costs into numbers you can actually charge. No sign-up, no spreadsheets — and nothing you type leaves your browser.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="freelance-rate.html">
-            Calculate your freelance rate
+            <span data-i18n="home.cta.primary">Calculate your freelance rate</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-secondary" href="#tools">Browse the 3 calculators</a>
+          <a class="btn btn-secondary" href="#tools" data-i18n="home.cta.secondary">Browse all 5 free tools</a>
         </div>
         <ul class="trust-row">
           <li class="trust-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            100% free
+            <span data-i18n="home.trust.1">100% free</span>
           </li>
           <li class="trust-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            No account needed
+            <span data-i18n="home.trust.2">No account needed</span>
           </li>
           <li class="trust-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            Runs entirely in your browser
+            <span data-i18n="home.trust.3">Runs entirely in your browser</span>
           </li>
           <li class="trust-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            Formulas shown on every page
+            <span data-i18n="home.trust.4">Formulas shown on every page</span>
           </li>
         </ul>
       </div>
@@ -116,17 +162,17 @@
     <section class="section" id="tools" aria-labelledby="tools-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="tools-heading">Three calculators, one clear answer each</h2>
-          <p>Each tool is built around a single question a freelancer or small seller actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.</p>
+          <h2 id="tools-heading" data-i18n="home.tools.title">Three calculators, one clear answer each</h2>
+          <p data-i18n="home.tools.p">Each tool is built around a single question a freelancer or small seller actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.</p>
         </div>
         <div class="tool-grid">
           <a class="tool-card" href="hourly-to-salary.html">
             <span class="tool-icon tool-icon--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
-            <h3>Hourly ↔ Salary Converter</h3>
-            <p>Turn an hourly wage into daily, weekly, monthly and annual pay — or work backwards. Adjust hours per week, paid vacation days and public holidays.</p>
-            <span class="card-link">Open converter
+            <h3 data-i18n="home.tool1.title">Hourly ↔ Salary Converter</h3>
+            <p data-i18n="home.tool1.p">Turn an hourly wage into daily, weekly, monthly and annual pay — or work backwards. Adjust hours per week, paid vacation days and public holidays.</p>
+            <span class="card-link"><span data-i18n="home.tool1.link">Open converter</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
@@ -135,9 +181,9 @@
             <span class="tool-icon tool-icon--orange" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
             </span>
-            <h3>Freelance Rate Calculator</h3>
-            <p>Start from the take-home pay you want, add tax, business expenses and unpaid admin time, and get the hourly and project rate that actually covers it.</p>
-            <span class="card-link">Find your rate
+            <h3 data-i18n="home.tool2.title">Freelance Rate Calculator</h3>
+            <p data-i18n="home.tool2.p">Start from the take-home pay you want, add tax, business expenses and unpaid admin time, and get the hourly and project rate that actually covers it.</p>
+            <span class="card-link"><span data-i18n="home.tool2.link">Find your rate</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
@@ -146,9 +192,41 @@
             <span class="tool-icon tool-icon--green" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
             </span>
-            <h3>Margin vs Markup &amp; Discount</h3>
-            <p>See gross margin, markup and net profit after selling fees side by side — then check what a sale or discount really does to the margin you keep.</p>
-            <span class="card-link">Check your pricing
+            <h3 data-i18n="home.tool3.title">Margin vs Markup &amp; Discount</h3>
+            <p data-i18n="home.tool3.p">See gross margin, markup and net profit after selling fees side by side — then check what a sale or discount really does to the margin you keep.</p>
+            <span class="card-link"><span data-i18n="home.tool3.link">Check your pricing</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-games" id="games" aria-labelledby="games-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="games-heading" data-i18n="home.games.title">Play, share, and come back tomorrow</h2>
+          <p data-i18n="home.games.p">Two free interactive tools built for sharing: a five-question daily finance quiz with a Wordle-style emoji grid, and a seven-question money personality test with an archetype card. Both run entirely in your browser.</p>
+        </div>
+        <div class="tool-grid tool-grid--two">
+          <a class="tool-card" href="daily-finance-quiz.html">
+            <span class="tool-icon tool-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 9.5h7M8.5 13h4M8.5 16.5h2.5"/><path d="m15.5 15 1.2 1.2 2-2.4"/></svg>
+            </span>
+            <h3 data-i18n="home.game1.title">Daily Finance &amp; Logic Quiz</h3>
+            <p data-i18n="home.game1.p">Five new questions every day — budgeting, investing, economics, credit and logic. Finish to get your grade and copy your emoji score grid to share.</p>
+            <span class="card-link"><span data-i18n="home.game1.link">Play today's quiz</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="tool-card" href="money-personality-test.html">
+            <span class="tool-icon tool-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M7.5 7.5c2 1.4 4 2.1 4.5 4.5M16.5 7.5c-2 1.4-4 2.1-4.5 4.5M7.5 16.5c2-1.4 4-2.1 4.5-4.5M16.5 16.5c-2-1.4-4-2.1-4.5-4.5"/></svg>
+            </span>
+            <h3 data-i18n="home.game2.title">Global Financial Archetype Test</h3>
+            <p data-i18n="home.game2.p">Seven quick questions about spending, saving and risk reveal your money personality — one of six archetypes — with a result card you can share.</p>
+            <span class="card-link"><span data-i18n="home.game2.link">Find your archetype</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
@@ -159,29 +237,29 @@
     <section class="section section-alt" aria-labelledby="why-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="why-heading">Private by default, and honest about the math</h2>
-          <p>Most rate calculators hide their assumptions. RatePuffin puts them on the page, then stays out of your data.</p>
+          <h2 id="why-heading" data-i18n="home.why.title">Private by default, and honest about the math</h2>
+          <p data-i18n="home.why.p">Most rate calculators hide their assumptions. RatePuffin puts them on the page, then stays out of your data.</p>
         </div>
         <div class="feature-grid">
           <div class="feature">
             <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg>
-            <h3>Your numbers stay on your device</h3>
-            <p>Every calculation runs as local JavaScript. The figures you type — rates, salary goals, product costs — are never sent to a server.</p>
+            <h3 data-i18n="home.why.f1.title">Your numbers stay on your device</h3>
+            <p data-i18n="home.why.f1.p">Every calculation runs as local JavaScript. The figures you type — rates, salary goals, product costs — are never sent to a server.</p>
           </div>
           <div class="feature">
             <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
-            <h3>Show your work</h3>
-            <p>Each calculator explains its formula and a worked example, so you can reproduce the result in a spreadsheet or hand it to an accountant.</p>
+            <h3 data-i18n="home.why.f2.title">Show your work</h3>
+            <p data-i18n="home.why.f2.p">Each calculator explains its formula and a worked example, so you can reproduce the result in a spreadsheet or hand it to an accountant.</p>
           </div>
           <div class="feature">
             <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <h3>Built for real freelance life</h3>
-            <p>Unpaid admin time, holidays, taxes, payment fees and slow months are not edge cases here — they are options in the calculator.</p>
+            <h3 data-i18n="home.why.f3.title">Built for real freelance life</h3>
+            <p data-i18n="home.why.f3.p">Unpaid admin time, holidays, taxes, payment fees and slow months are not edge cases here — they are options in the calculator.</p>
           </div>
           <div class="feature">
             <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.8-2.5 2.2-2.5 1.2-2.5 2.3 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>
-            <h3>Free and ad-supported</h3>
-            <p>No paywall, no account, no email gate. If RatePuffin helps, you can copy your results with one click and get on with the work.</p>
+            <h3 data-i18n="home.why.f4.title">Free and ad-supported</h3>
+            <p data-i18n="home.why.f4.p">No paywall, no account, no email gate. If RatePuffin helps, you can copy your results with one click and get on with the work.</p>
           </div>
         </div>
       </div>
@@ -190,17 +268,17 @@
     <section class="section" aria-labelledby="who-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="who-heading">Who it is for</h2>
-          <p>If you get paid for your time or your products, one of these three questions comes up every season. RatePuffin is for the people who would rather check the number than guess it.</p>
+          <h2 id="who-heading" data-i18n="home.who.title">Who it is for</h2>
+          <p data-i18n="home.who.p">If you get paid for your time or your products, one of these three questions comes up every season. RatePuffin is for the people who would rather check the number than guess it.</p>
         </div>
         <ul class="chip-row">
-          <li class="chip">Freelance designers &amp; developers</li>
-          <li class="chip">Writers, editors &amp; translators</li>
-          <li class="chip">Virtual assistants &amp; consultants</li>
-          <li class="chip">Remote employees comparing offers</li>
-          <li class="chip">Etsy, Shopify &amp; marketplace sellers</li>
-          <li class="chip">Coaches &amp; tutors</li>
-          <li class="chip">Part-time and shift workers</li>
+          <li class="chip" data-i18n="home.chip1">Freelance designers &amp; developers</li>
+          <li class="chip" data-i18n="home.chip2">Writers, editors &amp; translators</li>
+          <li class="chip" data-i18n="home.chip3">Virtual assistants &amp; consultants</li>
+          <li class="chip" data-i18n="home.chip4">Remote employees comparing offers</li>
+          <li class="chip" data-i18n="home.chip5">Etsy, Shopify &amp; marketplace sellers</li>
+          <li class="chip" data-i18n="home.chip6">Coaches &amp; tutors</li>
+          <li class="chip" data-i18n="home.chip7">Part-time and shift workers</li>
         </ul>
       </div>
     </section>
@@ -208,25 +286,33 @@
     <section class="section section-alt" aria-labelledby="faq-heading">
       <div class="container content-wrap">
         <div class="section-head">
-          <h2 id="faq-heading">Quick answers</h2>
-          <p>A few things people ask before they start typing.</p>
+          <h2 id="faq-heading" data-i18n="home.faq.title">Quick answers</h2>
+          <p data-i18n="home.faq.p">A few things people ask before they start typing.</p>
         </div>
         <div class="faq">
           <details>
-            <summary>Are the calculators really free?</summary>
-            <p>Yes. Every calculator and guide on RatePuffin is free to use without an account or email address. The site is supported by advertising, which is why you may see ads on page load.</p>
+            <summary data-i18n="home.faq.q1">Are the calculators really free?</summary>
+            <p data-i18n="home.faq.a1">Yes. Every calculator and guide on RatePuffin is free to use without an account or email address. The site is supported by advertising, which is why you may see ads on page load.</p>
           </details>
           <details>
-            <summary>Do you store the numbers I enter?</summary>
-            <p>No. The calculators run entirely in your browser using local JavaScript. The figures you type are used only to draw the result on your screen and are never transmitted to our servers.</p>
+            <summary data-i18n="home.faq.q2">Do you store the numbers I enter?</summary>
+            <p data-i18n="home.faq.a2">No. The calculators run entirely in your browser using local JavaScript. The figures you type are used only to draw the result on your screen and are never transmitted to our servers.</p>
           </details>
           <details>
-            <summary>Can I rely on the results for tax or legal decisions?</summary>
-            <p>RatePuffin gives estimates for planning and learning. Tax rules, deductions and contract terms differ by country and by person, so treat the results as a starting point and confirm important figures with a qualified accountant or tax professional.</p>
+            <summary data-i18n="home.faq.q3">Can I rely on the results for tax or legal decisions?</summary>
+            <p data-i18n="home.faq.a3">RatePuffin gives estimates for planning and learning. Tax rules, deductions and contract terms differ by country and by person, so treat the results as a starting point and confirm important figures with a qualified accountant or tax professional.</p>
           </details>
           <details>
-            <summary>Can I share or cite a calculator?</summary>
-            <p>Yes — link to the page you used and cite RatePuffin. Please do not copy the calculators or guides in full onto another site; see the <a href="terms.html">Terms of Service</a> for details.</p>
+            <summary data-i18n="home.faq.q4">Can I share or cite a calculator?</summary>
+            <p data-i18n-html="home.faq.a4">Yes — link to the page you used and cite RatePuffin. Please do not copy the calculators or guides in full onto another site; see the <a href="terms.html">Terms of Service</a> for details.</p>
+          </details>
+          <details>
+            <summary data-i18n="home.faq.q5">What is the Daily Finance &amp; Logic Quiz?</summary>
+            <p data-i18n="home.faq.a5">It is a free daily quiz with five multiple-choice questions — one each on budgeting, investing, economics, credit and logic. Everyone gets the same puzzle for the day (UTC date), and when you finish you can copy an emoji score grid to share.</p>
+          </details>
+          <details>
+            <summary data-i18n="home.faq.q6">How accurate is the Money Personality Test?</summary>
+            <p data-i18n="home.faq.a6">It is a quick seven-question reflection tool, not a psychological or financial assessment. Use the result as a fun starting point for thinking about your spending, saving and investing habits — not as professional advice.</p>
           </details>
         </div>
       </div>
@@ -236,11 +322,11 @@
       <div class="container">
         <div class="cta-band">
           <div>
-            <h2 id="cta-heading">Ready to price your work properly?</h2>
-            <p>Start with the take-home pay you actually need, then work backwards.</p>
+            <h2 id="cta-heading" data-i18n="home.cta.title">Ready to price your work properly?</h2>
+            <p data-i18n="home.cta.p">Start with the take-home pay you actually need, then work backwards.</p>
           </div>
           <a class="btn btn-primary" href="freelance-rate.html">
-            Open the Freelance Rate Calculator
+            <span data-i18n="home.cta.btn">Open the Freelance Rate Calculator</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -262,34 +348,36 @@
             </svg>
             <span class="brand-name">Rate<span>Puffin</span></span>
           </a>
-          <p>Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+          <p data-i18n="footer.brand">Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
         </div>
         <div>
-          <h2 class="footer-title">Calculators</h2>
+          <h2 class="footer-title" data-i18n="footer.tools">Tools</h2>
           <ul class="footer-links">
-            <li><a href="hourly-to-salary.html">Hourly ↔ Salary Converter</a></li>
-            <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
-            <li><a href="margin-markup.html">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
+            <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-title">Company</h2>
+          <h2 class="footer-title" data-i18n="footer.company">Company</h2>
           <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" data-i18n="footer.about">About</a></li>
+            <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-title">Legal</h2>
+          <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
           <ul class="footer-links">
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 RatePuffin. All rights reserved.</span>
-        <span>Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+        <span data-i18n="footer.rights">© 2026 RatePuffin. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
       </div>
     </div>
   </footer>

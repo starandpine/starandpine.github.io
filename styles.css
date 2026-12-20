@@ -1648,3 +1648,708 @@ tbody tr:last-child td {
     box-shadow: none;
   }
 }
+
+/* ==========================================================================
+   Additions (2026-12-20): language toggle, daily quiz & money archetype test
+   Appended only — existing calculator styles above are unchanged.
+   ========================================================================== */
+
+.lang-toggle {
+  width: auto;
+  min-width: 40px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.lang-note {
+  margin-top: 16px;
+}
+
+.lang-note[hidden] {
+  display: none;
+}
+
+.lang-note p {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.lang-note a {
+  font-weight: 600;
+}
+
+.section-games {
+  padding-top: 0;
+}
+
+.tool-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tool-icon--purple {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.tool-icon--teal {
+  background: #ccfbf1;
+  color: #115e59;
+}
+
+:root[data-theme="dark"] .tool-icon--purple {
+  background: rgba(167, 139, 250, 0.18);
+  color: #c4b5fd;
+}
+
+:root[data-theme="dark"] .tool-icon--teal {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+
+@media (max-width: 1040px) and (min-width: 921px) {
+  .header-inner {
+    gap: 10px;
+  }
+
+  .nav-link {
+    padding: 8px 7px;
+    font-size: 0.84rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .nav-list li:has(a[href="about.html"]),
+  .nav-list li:has(a[href="contact.html"]) {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Game layout (quiz + archetype test)
+   -------------------------------------------------------------------------- */
+
+.game-section {
+  padding: 24px 0 8px;
+}
+
+.game-shell {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.game-card {
+  position: relative;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-card + .game-card {
+  margin-top: 18px;
+}
+
+.game-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.game-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.game-date svg {
+  width: 17px;
+  height: 17px;
+  color: var(--link);
+}
+
+.game-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.game-badge--warm {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.25s ease;
+}
+
+.quiz-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 12px 0 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.q-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.q-text {
+  margin: 8px 0 18px;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.q-options {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.q-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.97rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.q-option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-2);
+}
+
+.q-option:active:not(:disabled) {
+  transform: scale(0.995);
+}
+
+.q-option:disabled {
+  cursor: default;
+}
+
+.q-option-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.q-option.is-correct {
+  border-color: var(--success);
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+
+.q-option.is-correct .q-option-badge {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.q-option.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.q-option.is-wrong .q-option-badge {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.q-option.is-dimmed {
+  opacity: 0.55;
+}
+
+.q-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.q-feedback.is-correct {
+  border-color: var(--success);
+  background: var(--green-soft);
+}
+
+.q-feedback.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.q-feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.q-feedback p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Result card */
+
+.result-card {
+  text-align: center;
+}
+
+.result-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.result-score {
+  margin: 14px 0 4px;
+  font-size: clamp(2.6rem, 7vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.result-score small {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.result-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.emoji-grid {
+  margin: 14px 0 8px;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: 3px;
+}
+
+.result-note {
+  max-width: 54ch;
+  margin: 0 auto 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.share-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: var(--success);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.review {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.review summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.review-item {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.review-item h4 {
+  margin: 6px 0 8px;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.review-item p {
+  margin: 0 0 4px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.review-item .review-answer {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.review-item.is-right {
+  border-left: 4px solid var(--success);
+}
+
+.review-item.is-miss {
+  border-left: 4px solid var(--danger);
+}
+
+/* Archetype test */
+
+.test-intro h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  letter-spacing: -0.02em;
+}
+
+.test-intro p {
+  margin: 0 0 12px;
+  color: var(--text-2);
+}
+
+.test-points {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.test-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 0.94rem;
+}
+
+.test-points svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 3px;
+  color: var(--success);
+}
+
+.arch-emoji {
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+.arch-name {
+  margin: 8px 0 4px;
+  font-size: clamp(1.55rem, 3.6vw, 2.05rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.arch-tagline {
+  margin: 0 0 14px;
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.arch-desc {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  text-align: left;
+}
+
+.arch-sub {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+
+.arch-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--text-2);
+  text-align: left;
+}
+
+.arch-list li {
+  margin-bottom: 3px;
+}
+
+.arch-watch,
+.arch-habit {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.arch-watch {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.arch-habit {
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+
+.arch-watch strong,
+.arch-habit strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.mix-bars {
+  display: grid;
+  gap: 9px;
+  margin: 14px 0 16px;
+  text-align: left;
+}
+
+.mix-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 185px) 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.mix-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.mix-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.mix-fill--accent {
+  background: var(--accent);
+}
+
+.mix-fill--green {
+  background: var(--success);
+}
+
+.mix-pct {
+  min-width: 36px;
+  text-align: right;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+
+.arch-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.arch-card .emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.arch-card h3 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+
+.arch-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 980px) {
+  .tool-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .game-card {
+    padding: 20px 16px;
+  }
+
+  .arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mix-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+
+  .mix-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .share-row .btn {
+    width: 100%;
+  }
+}
+
+.q-option.is-selected {
+  border-color: var(--primary);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.q-option.is-selected .q-option-badge {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Korean line breaks at word boundaries rather than mid-word */
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3,
+html[lang="ko"] h4,
+html[lang="ko"] p,
+html[lang="ko"] li,
+html[lang="ko"] summary,
+html[lang="ko"] .q-option {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
