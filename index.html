@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.home.title">RatePuffin — Free Freelance &amp; Remote Work Calculators</title>
-  <meta name="description" content="Free, private browser tools for freelancers: hourly-to-salary, freelance rate and margin calculators, a daily finance quiz and a money personality test. No sign-up.">
+  <meta name="description" content="Free, private browser calculators for freelancers and creators: hourly-to-salary, freelance rate, margin, YouTube revenue &amp; script timer, plus a daily finance quiz.">
   <link rel="canonical" href="https://starandpine.github.io/">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RatePuffin">
   <meta property="og:title" content="RatePuffin — Free Freelance &amp; Remote Work Calculators">
-  <meta property="og:description" content="Free, private calculators for freelancers and remote workers: hourly-to-salary, freelance rate, and margin vs markup — plus a daily finance quiz and a money personality test.">
+  <meta property="og:description" content="Free, private calculators for freelancers, remote workers and creators: hourly-to-salary, freelance rate, margin vs markup and YouTube revenue — plus a script timer, a daily finance quiz and a money personality test.">
   <meta property="og:url" content="https://starandpine.github.io/">
   <meta property="og:image" content="https://starandpine.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
         "@type": "WebSite",
         "name": "RatePuffin",
         "url": "https://starandpine.github.io/",
-        "description": "Free, private browser-based calculators, daily quizzes and quick tests for freelancers and remote workers.",
+        "description": "Free, private browser-based calculators, a YouTube revenue and script timer, daily quizzes and quick tests for freelancers, remote workers and creators.",
         "inLanguage": ["en", "ko"],
         "publisher": { "@type": "Organization", "name": "RatePuffin", "url": "https://starandpine.github.io/" }
       },
@@ -72,6 +72,11 @@
             "@type": "Question",
             "name": "How accurate is the Money Personality Test?",
             "acceptedAnswer": { "@type": "Answer", "text": "It is a quick seven-question reflection tool, not a psychological or financial assessment. Use the result as a fun starting point for thinking about your spending, saving and investing habits — not as professional advice." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the YouTube Revenue & Script Timer do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser." }
           }
         ]
       }
@@ -100,6 +105,7 @@
           <li><a class="nav-link" href="hourly-to-salary.html" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
           <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
           <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="youtube-calculator.html" data-i18n="nav.youtube">YouTube Calc</a></li>
           <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
           <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
           <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
@@ -136,7 +142,7 @@
             <span data-i18n="home.cta.primary">Calculate your freelance rate</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-secondary" href="#tools" data-i18n="home.cta.secondary">Browse all 5 free tools</a>
+          <a class="btn btn-secondary" href="#tools" data-i18n="home.cta.secondary">Browse all 6 free tools</a>
         </div>
         <ul class="trust-row">
           <li class="trust-item">
@@ -162,10 +168,10 @@
     <section class="section" id="tools" aria-labelledby="tools-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="tools-heading" data-i18n="home.tools.title">Three calculators, one clear answer each</h2>
-          <p data-i18n="home.tools.p">Each tool is built around a single question a freelancer or small seller actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.</p>
+          <h2 id="tools-heading" data-i18n="home.tools.title">Four calculators, one clear answer each</h2>
+          <p data-i18n="home.tools.p">Each tool is built around a single question a freelancer, small seller or creator actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.</p>
         </div>
-        <div class="tool-grid">
+        <div class="tool-grid tool-grid--four">
           <a class="tool-card" href="hourly-to-salary.html">
             <span class="tool-icon tool-icon--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -195,6 +201,17 @@
             <h3 data-i18n="home.tool3.title">Margin vs Markup &amp; Discount</h3>
             <p data-i18n="home.tool3.p">See gross margin, markup and net profit after selling fees side by side — then check what a sale or discount really does to the margin you keep.</p>
             <span class="card-link"><span data-i18n="home.tool3.link">Check your pricing</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="tool-card" href="youtube-calculator.html">
+            <span class="tool-icon tool-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="m10 9.5 4.5 3-4.5 3z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3 data-i18n="home.tool4.title">YouTube Revenue &amp; Script Timer</h3>
+            <p data-i18n="home.tool4.p">Estimate YouTube ad revenue from daily or monthly views with niche RPM presets — and time a Korean or English script against the 60-second and 180-second Shorts limits.</p>
+            <span class="card-link"><span data-i18n="home.tool4.link">Open YouTube tool</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
@@ -279,6 +296,7 @@
           <li class="chip" data-i18n="home.chip5">Etsy, Shopify &amp; marketplace sellers</li>
           <li class="chip" data-i18n="home.chip6">Coaches &amp; tutors</li>
           <li class="chip" data-i18n="home.chip7">Part-time and shift workers</li>
+          <li class="chip" data-i18n="home.chip8">YouTubers &amp; content creators</li>
         </ul>
       </div>
     </section>
@@ -313,6 +331,10 @@
           <details>
             <summary data-i18n="home.faq.q6">How accurate is the Money Personality Test?</summary>
             <p data-i18n="home.faq.a6">It is a quick seven-question reflection tool, not a psychological or financial assessment. Use the result as a fun starting point for thinking about your spending, saving and investing habits — not as professional advice.</p>
+          </details>
+          <details>
+            <summary data-i18n="home.faq.q7">What does the YouTube Revenue &amp; Script Timer do?</summary>
+            <p data-i18n="home.faq.a7">It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser.</p>
           </details>
         </div>
       </div>
@@ -356,6 +378,7 @@
             <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
             <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
             <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="youtube-calculator.html" data-i18n="footer.youtube">YouTube Revenue &amp; Script Timer</a></li>
             <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
             <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
           </ul>

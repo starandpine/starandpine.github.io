@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="yt.meta.title">YouTube Revenue Calculator &amp; Shorts Script Timer | RatePuffin</title>
+  <meta name="description" content="Estimate YouTube ad revenue from daily or monthly views with niche RPM presets, and time Korean or English scripts against the 60s and 180s Shorts limits.">
+  <link rel="canonical" href="https://starandpine.github.io/youtube-calculator.html">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RatePuffin">
+  <meta property="og:title" content="YouTube Revenue Calculator &amp; Shorts Script Timer | RatePuffin">
+  <meta property="og:description" content="Estimate YouTube ad revenue with niche RPM presets and check whether your Shorts script fits 60 or 180 seconds — in Korean or English.">
+  <meta property="og:url" content="https://starandpine.github.io/youtube-calculator.html">
+  <meta property="og:image" content="https://starandpine.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rp-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="youtube-calc.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038725310357440" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "YouTube Revenue & Shorts Script Timer",
+      "url": "https://starandpine.github.io/youtube-calculator.html",
+      "description": "A free browser tool that estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown) and times Korean or English scripts against the 60-second and 180-second Shorts limits.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RatePuffin",
+        "url": "https://starandpine.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is YouTube RPM and how is it different from CPM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RPM (revenue per mille) is the money a creator actually keeps per 1,000 views after YouTube takes its share. CPM (cost per mille) is what advertisers pay per 1,000 ad impressions. Because creators keep 55% of long-form ad revenue and not every view shows an ad, creator RPM is always lower than advertiser CPM — roughly 55% of it or less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does YouTube pay creators — what is the 55/45 split?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For standard long-form ads, YouTube pays creators 55% of net ad revenue and keeps 45%. The revenue estimator applies this split explicitly: it shows your 55% share and the 45% YouTube keeps. Shorts revenue works through a pooled model and works out far lower per view — usually a few cents per 1,000 views."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can I earn from 1,000 or 10,000 views?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a creator RPM of $2.50, 1,000 views earn about $2.50 and 10,000 views about $25. In a finance niche at $12 RPM, the same 10,000 views earn about $120. Use the preset that matches your niche and replace it with your own RPM from YouTube Analytics once you have a few months of data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Korean characters or English words fit in a 60-second Short?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a normal pace (290 Korean characters per minute, 140 English words per minute) a 60-second Short holds about 290 Korean characters or 140 English words. At a slow pace it is about 220 characters or 110 words; at a fast pace about 360 characters or 170 words. For a 3-minute Short, multiply by three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can YouTube Shorts be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Since October 2024, YouTube Shorts can be up to 3 minutes (180 seconds) long; the classic limit was 60 seconds. Anything longer is published as a regular long-form video. The timer checks your script against both the 60-second and the 180-second limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my script stored or uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The timer and the revenue estimator run entirely in your browser with local JavaScript. The script you paste is never sent to a server, and nothing is saved — closing the tab clears everything."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://starandpine.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "YouTube Revenue & Script Timer",
+          "item": "https://starandpine.github.io/youtube-calculator.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="RatePuffin home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+          <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+          <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+          <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+          <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+        </svg>
+        <span class="brand-name">Rate<span>Puffin</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="hourly-to-salary.html" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="youtube-calculator.html" aria-current="page" data-i18n="nav.youtube">YouTube Calc</a></li>
+          <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
+          <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
+          <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to Korean" title="한국어로 보기">
+          <span data-lang-label>KO</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html" data-i18n="langNote.home">Home</a></li>
+            <li><span aria-current="page" data-i18n="yt.crumb">YouTube Revenue &amp; Script Timer</span></li>
+          </ol>
+        </nav>
+        <h1 data-i18n="yt.h1">YouTube Revenue &amp; Shorts Script Timer</h1>
+        <p class="lead" data-i18n="yt.lead">Estimate how much a YouTube channel earns from ads with niche RPM presets, and check whether a Korean or English script fits the 60-second or 180-second Shorts limit — or works better as long-form. Free and private: nothing you type leaves your browser.</p>
+        <ul class="chip-row">
+          <li class="chip" data-i18n="yt.badge1">Two tools in one</li>
+          <li class="chip" data-i18n="yt.badge2">Free · no sign-up</li>
+          <li class="chip" data-i18n="yt.badge3">Runs in your browser</li>
+        </ul>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container">
+        <p class="callout"><strong>JavaScript is turned off.</strong> The YouTube revenue estimator and script timer need JavaScript to run. You can still read the formulas, benchmarks and FAQ below, and no data is sent anywhere either way.</p>
+      </div>
+    </noscript>
+
+    <section class="calc-section" aria-labelledby="yt-tools-heading">
+      <div class="container">
+        <h2 id="yt-tools-heading" class="sr-only" data-i18n="yt.ui.h2">YouTube creator calculators</h2>
+
+        <div class="segmented yt-tabs" role="radiogroup" aria-label="Choose a tool" data-i18n-aria-label="yt.ui.tabsAria">
+          <label>
+            <input type="radio" name="yt-mode" value="revenue" checked>
+            <span data-i18n="yt.ui.tabRevenue">💰 Revenue estimator</span>
+          </label>
+          <label>
+            <input type="radio" name="yt-mode" value="timer">
+            <span data-i18n="yt.ui.tabTimer">⏱️ Shorts script timer</span>
+          </label>
+        </div>
+
+        <!-- ============================ REVENUE ESTIMATOR ============================ -->
+        <div class="calc-grid yt-panel" id="yt-panel-revenue">
+          <form class="panel" id="yt-rev-form" novalidate>
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="m10 9.5 4.5 3-4.5 3z" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="yt.rev.panelTitle">Revenue inputs</span>
+            </h3>
+
+            <div class="field">
+              <label for="yt-niche" data-i18n="yt.rev.niche">Niche preset</label>
+              <select id="yt-niche">
+                <option value="finance" data-i18n="yt.niche.finance">Finance &amp; business — $12 RPM</option>
+                <option value="tech" data-i18n="yt.niche.tech">Tech &amp; software — $8 RPM</option>
+                <option value="education" data-i18n="yt.niche.education">Education &amp; how-to — $6 RPM</option>
+                <option value="health" data-i18n="yt.niche.health">Health &amp; fitness — $5 RPM</option>
+                <option value="food" data-i18n="yt.niche.food">Food &amp; cooking — $3.50 RPM</option>
+                <option value="vlog" selected data-i18n="yt.niche.vlog">Vlog &amp; lifestyle — $2.50 RPM</option>
+                <option value="gaming" data-i18n="yt.niche.gaming">Gaming &amp; entertainment — $2 RPM</option>
+                <option value="music" data-i18n="yt.niche.music">Music &amp; kids — $1.20 RPM</option>
+                <option value="shorts" data-i18n="yt.niche.shorts">YouTube Shorts — $0.08 RPM</option>
+                <option value="custom" data-i18n="yt.niche.custom">Custom RPM (type your own)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="yt-rpm" data-i18n="yt.rev.rpmLabel">Creator RPM — your revenue per 1,000 views (USD)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input id="yt-rpm" type="number" inputmode="decimal" min="0" step="0.01" value="2.50">
+              </div>
+              <span class="hint" data-i18n="yt.rev.rpmHint">RPM is what you keep per 1,000 views after YouTube takes its share. Pick a preset above or type your own.</span>
+            </div>
+
+            <div class="field">
+              <label class="checkbox" for="yt-cpm">
+                <input type="checkbox" id="yt-cpm">
+                <span><strong data-i18n="yt.rev.cpm">This figure is advertiser CPM (before YouTube's cut) — apply the creator's 55% share</strong>
+                  <small class="hint" data-i18n="yt.rev.cpmHint">Leave unchecked if the number is already your RPM (what you keep per 1,000 views).</small></span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="yt-daily" data-i18n="yt.rev.dailyLabel">Views per day</label>
+                <input id="yt-daily" type="number" inputmode="numeric" min="0" step="100" value="1000">
+                <span class="hint" data-i18n="yt.rev.dailyHint">Average daily views on monetized videos.</span>
+              </div>
+              <div class="field">
+                <label for="yt-monthly" data-i18n="yt.rev.monthlyLabel">Views per month</label>
+                <input id="yt-monthly" type="number" inputmode="numeric" min="0" step="100" value="30417">
+                <span class="hint" data-i18n="yt.rev.monthlyHint">Either field updates the other (1 month = 365 ÷ 12 days).</span>
+              </div>
+            </div>
+
+            <p class="form-error" id="yt-rev-error" role="alert" hidden></p>
+            <p class="calc-note" data-i18n="yt.rev.note">Presets are rough planning benchmarks, already net of YouTube keeping 45%. Real RPM varies by audience country, season, ad formats and watch time.</p>
+          </form>
+
+          <section class="panel panel-result is-sticky" aria-labelledby="yt-rev-result-heading">
+            <h3 class="panel-title" id="yt-rev-result-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 2 5-6"/></svg>
+              <span data-i18n="yt.rev.resultTitle">Estimated YouTube ad revenue</span>
+            </h3>
+            <div class="result-primary">
+              <span class="result-label" data-i18n="yt.rev.primaryLabel">Estimated monthly ad revenue</span>
+              <strong class="result-value" id="yt-rev-primary-value">—</strong>
+              <p class="result-sub" id="yt-rev-primary-sub"></p>
+            </div>
+            <div class="stat-grid" id="yt-rev-stats"></div>
+            <ul class="breakdown" id="yt-rev-breakdown" aria-label="Revenue breakdown" data-i18n-aria-label="yt.rev.bdAria"></ul>
+            <div class="copy-row">
+              <button class="btn btn-secondary btn-sm" type="button" id="yt-rev-copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="yt.rev.copy">Copy results</span>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="reset" id="yt-rev-reset" form="yt-rev-form" data-i18n="yt.rev.reset">Reset</button>
+            </div>
+            <p class="copy-status" id="yt-rev-copy-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <!-- ============================ SCRIPT TIMER ============================ -->
+        <div class="calc-grid yt-panel" id="yt-panel-timer" hidden>
+          <form class="panel" id="yt-time-form" novalidate>
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span data-i18n="yt.time.panelTitle">Script inputs</span>
+            </h3>
+
+            <div class="field">
+              <label for="yt-script" data-i18n="yt.time.scriptLabel">Paste your script</label>
+              <textarea id="yt-script" class="yt-textarea" rows="8" data-i18n-placeholder="yt.time.scriptPlaceholder" placeholder="Paste or type your Korean or English script here…"></textarea>
+              <span class="hint" data-i18n="yt.time.scriptHint">Korean is timed by characters (syllables) and English by words; mixed scripts add both together. Spaces, punctuation and numbers are not counted as time. The text stays in your browser.</span>
+            </div>
+
+            <p class="yt-hint-mid" data-i18n="yt.time.or">Or, without pasting text, enter a length:</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="yt-chars" data-i18n="yt.time.charsLabel">Characters (Korean)</label>
+                <input id="yt-chars" type="number" inputmode="numeric" min="0" step="10" value="">
+                <span class="hint" data-i18n="yt.time.charsHint">Korean characters excluding spaces.</span>
+              </div>
+              <div class="field">
+                <label for="yt-words" data-i18n="yt.time.wordsLabel">Words (English)</label>
+                <input id="yt-words" type="number" inputmode="numeric" min="0" step="5" value="">
+                <span class="hint" data-i18n="yt.time.wordsHint">English words.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="yt-pace-label" data-i18n="yt.time.paceLabel">Speaking pace</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="yt-pace-label">
+                <label>
+                  <input type="radio" name="yt-pace" value="slow">
+                  <span data-i18n="yt.time.paceSlow">Slow</span>
+                </label>
+                <label>
+                  <input type="radio" name="yt-pace" value="normal" checked>
+                  <span data-i18n="yt.time.paceNormal">Normal</span>
+                </label>
+                <label>
+                  <input type="radio" name="yt-pace" value="fast">
+                  <span data-i18n="yt.time.paceFast">Fast</span>
+                </label>
+              </div>
+              <span class="hint" data-i18n="yt.time.paceHint">Rates used — Korean: 220 / 290 / 360 characters per minute; English: 110 / 140 / 170 words per minute (Slow / Normal / Fast).</span>
+            </div>
+          </form>
+
+          <section class="panel panel-result is-sticky" aria-labelledby="yt-time-result-heading">
+            <h3 class="panel-title" id="yt-time-result-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span data-i18n="yt.time.resultTitle">Estimated read time</span>
+            </h3>
+            <div class="result-primary">
+              <span class="result-label" data-i18n="yt.time.primaryLabel">Estimated read time</span>
+              <strong class="result-value" id="yt-time-primary-value">—</strong>
+              <p class="result-sub" id="yt-time-primary-sub"></p>
+            </div>
+            <div class="yt-limits" id="yt-time-limits" aria-live="polite"></div>
+            <div class="stat-grid" id="yt-time-stats"></div>
+            <ul class="breakdown" id="yt-time-breakdown" aria-label="Read time breakdown" data-i18n-aria-label="yt.time.bdAria"></ul>
+            <div class="copy-row">
+              <button class="btn btn-secondary btn-sm" type="button" id="yt-time-copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="yt.time.copy">Copy results</span>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="reset" id="yt-time-reset" form="yt-time-form" data-i18n="yt.time.reset">Reset</button>
+            </div>
+            <p class="copy-status" id="yt-time-copy-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="guide-heading">
+      <div class="container content-wrap prose">
+        <h2 id="guide-heading" data-i18n="yt.guide.revTitle">How the YouTube revenue estimator works</h2>
+        <p data-i18n="yt.guide.revP1">YouTube pays creators a share of the ad revenue shown on their videos. For standard long-form ads, creators receive 55% of net ad revenue and YouTube keeps 45%. The estimator multiplies your views by a creator RPM — revenue per 1,000 views after that split — so the figure it shows is what could reach you, not what advertisers spent.</p>
+        <p data-i18n="yt.guide.revP2">If the number you have is an advertiser CPM (what advertisers pay per 1,000 impressions, before the split), tick the CPM box: the calculator multiplies it by 0.55 first and shows the 45/55 breakdown.</p>
+
+        <h3 data-i18n="yt.guide.formulaTitle">The formulas</h3>
+        <pre class="formula"><code data-i18n="yt.guide.formula">monthly views    = views per day × 365 ÷ 12
+creator RPM      = advertiser CPM × 0.55        (only if you entered CPM)
+daily revenue    = views per day ÷ 1,000 × creator RPM
+monthly revenue  = views per month ÷ 1,000 × creator RPM
+yearly revenue   = monthly revenue × 12
+YouTube's 45%    = total ad revenue × 0.45</code></pre>
+        <p data-i18n-html="yt.guide.example">Worked example: 10,000 views a day in the Finance &amp; business niche at a $12 RPM gives 304,167 monthly views and about <strong>$3,650 a month</strong> — roughly $43,800 a year. The same audience is backed by about $6,636 of total ad revenue a month, of which YouTube keeps around $2,986 and the creator receives $3,650.</p>
+
+        <h3 data-i18n="yt.guide.tableTitle">Typical creator RPM by niche (planning benchmarks)</h3>
+        <p data-i18n="yt.guide.tableP">Use these ranges as a starting point, then replace them with your own RPM from YouTube Analytics → Revenue once you have real data. Values are USD per 1,000 views and already include the creator's 55% share.</p>
+        <div class="table-wrap table-wrap--wrap">
+          <table class="yt-table-rpm">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="yt.guide.th.niche">Niche</th>
+                <th scope="col" data-i18n="yt.guide.th.rpm">Typical creator RPM</th>
+                <th scope="col" data-i18n="yt.guide.th.preset">Preset in calculator</th>
+                <th scope="col" data-i18n="yt.guide.th.notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="yt.guide.r.finance.n">Finance &amp; business</td>
+                <td data-i18n="yt.guide.r.finance.rpm">$8 – $15</td>
+                <td data-i18n="yt.guide.r.finance.preset">$12</td>
+                <td data-i18n="yt.guide.r.finance.notes">Insurance, loans, investing and B2B software attract the highest ad bids.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.tech.n">Tech &amp; software</td>
+                <td data-i18n="yt.guide.r.tech.rpm">$5 – $10</td>
+                <td data-i18n="yt.guide.r.tech.preset">$8</td>
+                <td data-i18n="yt.guide.r.tech.notes">Gadget reviews, coding tutorials and SaaS.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.education.n">Education &amp; how-to</td>
+                <td data-i18n="yt.guide.r.education.rpm">$4 – $8</td>
+                <td data-i18n="yt.guide.r.education.preset">$6</td>
+                <td data-i18n="yt.guide.r.education.notes">Tutorials and study content with long watch time.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.health.n">Health &amp; fitness</td>
+                <td data-i18n="yt.guide.r.health.rpm">$3 – $7</td>
+                <td data-i18n="yt.guide.r.health.preset">$5</td>
+                <td data-i18n="yt.guide.r.health.notes">Wellness, diet plans and workout routines.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.food.n">Food &amp; cooking</td>
+                <td data-i18n="yt.guide.r.food.rpm">$2 – $5</td>
+                <td data-i18n="yt.guide.r.food.preset">$3.50</td>
+                <td data-i18n="yt.guide.r.food.notes">Recipes, mukbang and restaurant tours.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.vlog.n">Vlog &amp; lifestyle</td>
+                <td data-i18n="yt.guide.r.vlog.rpm">$1.50 – $4</td>
+                <td data-i18n="yt.guide.r.vlog.preset">$2.50</td>
+                <td data-i18n="yt.guide.r.vlog.notes">Everyday vlogs, travel and family content.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.gaming.n">Gaming &amp; entertainment</td>
+                <td data-i18n="yt.guide.r.gaming.rpm">$1 – $3</td>
+                <td data-i18n="yt.guide.r.gaming.preset">$2</td>
+                <td data-i18n="yt.guide.r.gaming.notes">High view counts but lower RPM.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.music.n">Music &amp; kids</td>
+                <td data-i18n="yt.guide.r.music.rpm">$0.50 – $2</td>
+                <td data-i18n="yt.guide.r.music.preset">$1.20</td>
+                <td data-i18n="yt.guide.r.music.notes">Often limited or made-for-kids advertising.</td>
+              </tr>
+              <tr>
+                <td data-i18n="yt.guide.r.shorts.n">YouTube Shorts</td>
+                <td data-i18n="yt.guide.r.shorts.rpm">$0.03 – $0.15</td>
+                <td data-i18n="yt.guide.r.shorts.preset">$0.08</td>
+                <td data-i18n="yt.guide.r.shorts.notes">Pooled Shorts revenue — far lower RPM than long-form.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <p data-i18n="yt.guide.revNote">What the ad revenue estimate does not include: channel memberships, Super Thanks and Super Chat, YouTube Premium revenue, sponsorships, affiliate income, merch or tax. It also assumes every view is monetized — ad blockers, unsold ad inventory and non-monetized views push the real RPM lower.</p>
+        </div>
+
+        <h2 data-i18n="yt.guide.timeTitle">How the Shorts &amp; long-form script timer works</h2>
+        <p data-i18n="yt.guide.timeP1">Paste a script and the timer counts Korean characters (syllables) and English words, detects which language it is — or both, for mixed scripts — and divides by the speaking pace you choose. Korean is counted per character because each Hangul syllable is one spoken beat; English is counted per word. Spaces, punctuation and numbers are not counted as time.</p>
+
+        <h3 data-i18n="yt.guide.timeFormulaTitle">The formulas</h3>
+        <pre class="formula"><code data-i18n="yt.guide.timeFormula">Korean seconds  = Korean characters ÷ (characters per minute ÷ 60)
+English seconds = English words ÷ (words per minute ÷ 60)
+read time       = Korean seconds + English seconds
+
+Korean:  Slow 220 · Normal 290 · Fast 360 characters / min
+English: Slow 110 · Normal 140 · Fast 170 words / min</code></pre>
+        <p data-i18n="yt.guide.timeExample">Worked example: a 580-character Korean script read at Normal pace (290 characters per minute) takes 580 ÷ 290 = 2 minutes, or 120 seconds. That is 60 seconds over the 60-second Shorts limit yet comfortably inside the 180-second limit. To fit 60 seconds you would cut it to about 290 characters — roughly half.</p>
+
+        <h3 data-i18n="yt.guide.limitsTitle">Shorts length limits at a glance</h3>
+        <p data-i18n="yt.guide.limitsP">YouTube Shorts used to be capped at 60 seconds; since October 2024 you can upload Shorts of up to 3 minutes (180 seconds). Anything longer is a regular long-form video. The table shows how much script fits at each pace:</p>
+        <div class="table-wrap table-wrap--wrap">
+          <table class="yt-table-limits">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="yt.guide.th.pace">Pace</th>
+                <th scope="col" data-i18n="yt.guide.th.koRate">Korean chars / min</th>
+                <th scope="col" data-i18n="yt.guide.th.enRate">English words / min</th>
+                <th scope="col" data-i18n="yt.guide.th.ko60">60 s — Korean chars</th>
+                <th scope="col" data-i18n="yt.guide.th.en60">60 s — English words</th>
+                <th scope="col" data-i18n="yt.guide.th.ko180">180 s — Korean chars</th>
+                <th scope="col" data-i18n="yt.guide.th.en180">180 s — English words</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="yt.time.paceSlow">Slow</th>
+                <td>220</td><td>110</td><td>220</td><td>110</td><td>660</td><td>330</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="yt.time.paceNormal">Normal</th>
+                <td>290</td><td>140</td><td>290</td><td>140</td><td>870</td><td>420</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="yt.time.paceFast">Fast</th>
+                <td>360</td><td>170</td><td>360</td><td>170</td><td>1,080</td><td>510</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 data-i18n="yt.guide.tipsTitle">Five tips for timing a YouTube script</h3>
+        <ul>
+          <li data-i18n="yt.guide.tips.1">Aim under the limit, not at it: target 50–55 seconds for a 60-second Short and 165–175 seconds for a 3-minute Short, so pauses and edits do not push you over.</li>
+          <li data-i18n="yt.guide.tips.2">Read the script aloud once with a stopwatch. The timer gets you close; your own voice confirms it.</li>
+          <li data-i18n="yt.guide.tips.3">Shorts are usually read faster than long-form. Try the Fast pace for punchy voice-over and Normal for talking-head videos.</li>
+          <li data-i18n="yt.guide.tips.4">Numbers, URLs and English brand names are spoken differently by every creator — count them by hand if precision matters.</li>
+          <li data-i18n="yt.guide.tips.5">Leave room for the hook and call to action: the first 1–3 seconds and the last 5 seconds are often on-screen text rather than spoken script.</li>
+        </ul>
+
+        <div class="callout">
+          <p data-i18n="yt.guide.timeNote">This is a reading-time estimate for a single narrator at a steady pace. Music, B-roll pauses, editing and on-screen text change the final length, so use the result as a trimming guide rather than an exact cut.</p>
+        </div>
+
+        <h2 id="faq" data-i18n="yt.faq.title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary data-i18n="yt.faq.q1">What is YouTube RPM and how is it different from CPM?</summary>
+            <p data-i18n="yt.faq.a1">RPM (revenue per mille) is the money a creator actually keeps per 1,000 views after YouTube takes its share. CPM (cost per mille) is what advertisers pay per 1,000 ad impressions. Because creators keep 55% of long-form ad revenue and not every view shows an ad, creator RPM is always lower than advertiser CPM — roughly 55% of it or less.</p>
+          </details>
+          <details>
+            <summary data-i18n="yt.faq.q2">How much does YouTube pay creators — what is the 55/45 split?</summary>
+            <p data-i18n="yt.faq.a2">For standard long-form ads, YouTube pays creators 55% of net ad revenue and keeps 45%. The revenue estimator applies this split explicitly: it shows your 55% share and the 45% YouTube keeps. Shorts revenue works through a pooled model and works out far lower per view — usually a few cents per 1,000 views.</p>
+          </details>
+          <details>
+            <summary data-i18n="yt.faq.q3">How much can I earn from 1,000 or 10,000 views?</summary>
+            <p data-i18n="yt.faq.a3">At a creator RPM of $2.50, 1,000 views earn about $2.50 and 10,000 views about $25. In a finance niche at $12 RPM, the same 10,000 views earn about $120. Use the preset that matches your niche and replace it with your own RPM from YouTube Analytics once you have a few months of data.</p>
+          </details>
+          <details>
+            <summary data-i18n="yt.faq.q4">How many Korean characters or English words fit in a 60-second Short?</summary>
+            <p data-i18n="yt.faq.a4">At a normal pace (290 Korean characters per minute, 140 English words per minute) a 60-second Short holds about 290 Korean characters or 140 English words. At a slow pace it is about 220 characters or 110 words; at a fast pace about 360 characters or 170 words. For a 3-minute Short, multiply by three.</p>
+          </details>
+          <details>
+            <summary data-i18n="yt.faq.q5">How long can YouTube Shorts be?</summary>
+            <p data-i18n="yt.faq.a5">Since October 2024, YouTube Shorts can be up to 3 minutes (180 seconds) long; the classic limit was 60 seconds. Anything longer is published as a regular long-form video. The timer checks your script against both the 60-second and the 180-second limits.</p>
+          </details>
+          <details>
+            <summary data-i18n="yt.faq.q6">Is my script stored or uploaded anywhere?</summary>
+            <p data-i18n="yt.faq.a6">No. The timer and the revenue estimator run entirely in your browser with local JavaScript. The script you paste is never sent to a server, and nothing is saved — closing the tab clears everything.</p>
+          </details>
+        </div>
+
+        <h2 id="related" data-i18n="yt.ui.related">Related free tools</h2>
+        <div class="related-grid">
+          <a class="related-card" href="freelance-rate.html">
+            <span class="tool-icon tool-icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.freelance">Freelance Rate Calculator</h3>
+              <p data-i18n="yt.rel.p1">Turn a creator income goal into the hourly and project rate you need to charge.</p>
+              <span class="card-link"><span data-i18n="yt.rel.l1">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="related-card" href="margin-markup.html">
+            <span class="tool-icon tool-icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.margin">Margin vs Markup &amp; Discount</h3>
+              <p data-i18n="yt.rel.p2">Check margin, markup and what a discount does to your profit — handy for merch or digital products.</p>
+              <span class="card-link"><span data-i18n="yt.rel.l2">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="RatePuffin home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+              <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+              <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+              <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+              <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+            </svg>
+            <span class="brand-name">Rate<span>Puffin</span></span>
+          </a>
+          <p data-i18n="footer.brand">Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.tools">Tools</h2>
+          <ul class="footer-links">
+            <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="youtube-calculator.html" data-i18n="footer.youtube">YouTube Revenue &amp; Script Timer</a></li>
+            <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
+            <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.company">Company</h2>
+          <ul class="footer-links">
+            <li><a href="about.html" data-i18n="footer.about">About</a></li>
+            <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 RatePuffin. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

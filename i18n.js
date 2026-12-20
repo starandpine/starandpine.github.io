@@ -34,6 +34,7 @@
     'nav.hourly': { en: 'Hourly ↔ Salary', ko: '시급 ↔ 연봉' },
     'nav.freelance': { en: 'Freelance Rate', ko: '프리랜서 단가' },
     'nav.margin': { en: 'Margin & Markup', ko: '마진·마크업' },
+    'nav.youtube': { en: 'YouTube Calc', ko: '유튜브 계산기' },
     'nav.quiz': { en: 'Daily Quiz', ko: '오늘의 퀴즈' },
     'nav.archetype': { en: 'Archetype Test', ko: '머니 성향 테스트' },
     'nav.about': { en: 'About', ko: '소개' },
@@ -53,6 +54,7 @@
     'footer.hourly': { en: 'Hourly ↔ Salary Converter', ko: '시급 ↔ 연봉 변환기' },
     'footer.freelance': { en: 'Freelance Rate Calculator', ko: '프리랜서 단가 계산기' },
     'footer.margin': { en: 'Margin vs Markup & Discount', ko: '마진 vs 마크업·할인율' },
+    'footer.youtube': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 예상 수익·대본 시간 계산기' },
     'footer.quiz': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
     'footer.archetype': { en: 'Global Financial Archetype Test', ko: '글로벌 머니 성향 테스트' },
     'footer.company': { en: 'Company', ko: '회사 정보' },
@@ -72,7 +74,8 @@
     },
     'langNote.home': { en: 'Home', ko: '홈' },
     'langNote.quiz': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
-    'langNote.archetype': { en: 'Money Personality Test', ko: '머니 성향 테스트' }
+    'langNote.archetype': { en: 'Money Personality Test', ko: '머니 성향 테스트' },
+    'langNote.youtube': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 수익·대본 시간 계산기' }
   };
 
   /* ------------------------------------------------------------------------
@@ -87,15 +90,15 @@
       ko: 'RatePuffin은 시급, 목표 실수령액, 제품 원가를 실제로 받을 수 있는 숫자로 바꿔 줍니다. 가입도, 스프레드시트도 필요 없고, 입력한 값은 브라우저 밖으로 나가지 않습니다.'
     },
     'home.cta.primary': { en: 'Calculate your freelance rate', ko: '프리랜서 단가 계산하기' },
-    'home.cta.secondary': { en: 'Browse all 5 free tools', ko: '무료 도구 5개 둘러보기' },
+    'home.cta.secondary': { en: 'Browse all 6 free tools', ko: '무료 도구 6개 둘러보기' },
     'home.trust.1': { en: '100% free', ko: '100% 무료' },
     'home.trust.2': { en: 'No account needed', ko: '회원가입 불필요' },
     'home.trust.3': { en: 'Runs entirely in your browser', ko: '브라우저에서만 실행' },
     'home.trust.4': { en: 'Formulas shown on every page', ko: '모든 페이지에 계산 공식 공개' },
-    'home.tools.title': { en: 'Three calculators, one clear answer each', ko: '도구 하나에 답 하나, 명확한 계산기 셋' },
+    'home.tools.title': { en: 'Four calculators, one clear answer each', ko: '도구 하나에 답 하나, 명확한 계산기 넷' },
     'home.tools.p': {
-      en: 'Each tool is built around a single question a freelancer or small seller actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.',
-      ko: '프리랜서나 소규모 판매자가 실제로 묻는 질문 하나에 초점을 맞춘 도구입니다. 공식과 예시, FAQ를 함께 실어 직접 숫자를 검산할 수 있습니다.'
+      en: 'Each tool is built around a single question a freelancer, small seller or creator actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.',
+      ko: '프리랜서·소규모 판매자·크리에이터가 실제로 묻는 질문 하나에 초점을 맞춘 도구입니다. 공식과 예시, FAQ를 함께 실어 직접 숫자를 검산할 수 있습니다.'
     },
     'home.tool1.title': { en: 'Hourly ↔ Salary Converter', ko: '시급 ↔ 연봉 변환기' },
     'home.tool1.p': {
@@ -115,6 +118,12 @@
       ko: '판매 수수료를 뺀 순이익과 매출총이익률, 마크업을 나란히 비교하고, 할인이 실제 마진을 얼마나 깎는지 확인하세요.'
     },
     'home.tool3.link': { en: 'Check your pricing', ko: '가격 점검하기' },
+    'home.tool4.title': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 예상 수익·대본 시간 계산기' },
+    'home.tool4.p': {
+      en: 'Estimate YouTube ad revenue from daily or monthly views with niche RPM presets — and time a Korean or English script against the 60-second and 180-second Shorts limits.',
+      ko: '니치별 RPM 프리셋으로 하루·월 조회수의 유튜브 광고 수익을 추정하고, 한국어·영어 대본이 쇼츠 60초·180초 기준에 들어가는지 확인하세요.'
+    },
+    'home.tool4.link': { en: 'Open YouTube tool', ko: '유튜브 도구 열기' },
     'home.games.title': { en: 'Play, share, and come back tomorrow', ko: '오늘 풀고, 공유하고, 내일 다시 오세요' },
     'home.games.p': {
       en: 'Two free interactive tools built for sharing: a five-question daily finance quiz with a Wordle-style emoji grid, and a seven-question money personality test with an archetype card. Both run entirely in your browser.',
@@ -169,6 +178,7 @@
     'home.chip5': { en: 'Etsy, Shopify & marketplace sellers', ko: 'Etsy·Shopify·마켓플레이스 판매자' },
     'home.chip6': { en: 'Coaches & tutors', ko: '코치·과외 교사' },
     'home.chip7': { en: 'Part-time and shift workers', ko: '아르바이트·교대 근무자' },
+    'home.chip8': { en: 'YouTubers & content creators', ko: '유튜버·콘텐츠 크리에이터' },
     'home.faq.title': { en: 'Quick answers', ko: '빠른 답변' },
     'home.faq.p': { en: 'A few things people ask before they start typing.', ko: '직접 입력하기 전에 자주 묻는 질문입니다.' },
     'home.faq.q1': { en: 'Are the calculators really free?', ko: '계산기는 정말 무료인가요?' },
@@ -200,6 +210,11 @@
     'home.faq.a6': {
       en: 'It is a quick seven-question reflection tool, not a psychological or financial assessment. Use the result as a fun starting point for thinking about your spending, saving and investing habits — not as professional advice.',
       ko: '7문항으로 빠르게 돌아보는 참고용 도구이며 심리 검사나 재무 평가가 아닙니다. 소비·저축·투자 습관을 생각해 보는 재미있는 출발점으로만 활용하고 전문적인 조언으로 받아들이지 마세요.'
+    },
+    'home.faq.q7': { en: 'What does the YouTube Revenue & Script Timer do?', ko: '유튜브 예상 수익·대본 시간 계산기는 무엇을 하나요?' },
+    'home.faq.a7': {
+      en: 'It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser.',
+      ko: '니치별 RPM 프리셋으로 하루·월 조회수의 유튜브 광고 수익을 추정하고(크리에이터 55% 분담 표시), 한국어·영어 대본이 쇼츠 60초·180초 기준에 들어가는지 계산합니다. 두 도구 모두 브라우저에서만 실행됩니다.'
     },
     'home.cta.title': { en: 'Ready to price your work properly?', ko: '이제 내 일의 값어치를 제대로 매겨 볼까요?' },
     'home.cta.p': { en: 'Start with the take-home pay you actually need, then work backwards.', ko: '정말 필요한 실수령액에서 시작해 거꾸로 계산해 보세요.' },
@@ -329,6 +344,7 @@
       p.appendChild(prefix);
       var links = [
         ['index.html', 'langNote.home'],
+        ['youtube-calculator.html', 'langNote.youtube'],
         ['daily-finance-quiz.html', 'langNote.quiz'],
         ['money-personality-test.html', 'langNote.archetype']
       ];
