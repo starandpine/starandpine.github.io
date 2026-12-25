@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.home.title">RatePuffin — Free Freelance &amp; Remote Work Calculators</title>
-  <meta name="description" content="Free, private browser calculators for freelancers and creators: hourly-to-salary, freelance rate, margin, YouTube revenue &amp; script timer, plus a daily finance quiz.">
+  <meta name="description" content="Free, private calculators for freelancers and creators: rate, salary, contractor vs employee, compound interest, margin and YouTube revenue — plus a quiz.">
   <link rel="canonical" href="https://starandpine.github.io/">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RatePuffin">
   <meta property="og:title" content="RatePuffin — Free Freelance &amp; Remote Work Calculators">
-  <meta property="og:description" content="Free, private calculators for freelancers, remote workers and creators: hourly-to-salary, freelance rate, margin vs markup and YouTube revenue — plus a script timer, a daily finance quiz and a money personality test.">
+  <meta property="og:description" content="Free, private calculators for freelancers, remote workers and creators: hourly-to-salary, freelance rate, margin vs markup, YouTube revenue, contractor vs employee and compound interest — plus a daily quiz and a money personality test.">
   <meta property="og:url" content="https://starandpine.github.io/">
   <meta property="og:image" content="https://starandpine.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
         "@type": "WebSite",
         "name": "RatePuffin",
         "url": "https://starandpine.github.io/",
-        "description": "Free, private browser-based calculators, a YouTube revenue and script timer, daily quizzes and quick tests for freelancers, remote workers and creators.",
+        "description": "Free, private browser-based calculators (including contractor vs employee and compound interest), a YouTube revenue and script timer, daily quizzes and quick tests for freelancers, remote workers and creators.",
         "inLanguage": ["en", "ko"],
         "publisher": { "@type": "Organization", "name": "RatePuffin", "url": "https://starandpine.github.io/" }
       },
@@ -77,6 +77,16 @@
             "@type": "Question",
             "name": "What does the YouTube Revenue & Script Timer do?",
             "acceptedAnswer": { "@type": "Answer", "text": "It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compare a freelance rate with a salary offer?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use the Contractor vs Employee calculator. It turns the job into take-home pay plus employer benefits and paid days off, and the freelance rate into take-home after expenses, self-paid insurance and tax — then shows the break-even hourly rate." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the compound interest calculator handle tax?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Enter your tax rate on gains and the calculator subtracts it once from the total interest at the end, alongside a year-by-year table showing contributions, interest and balance for every year." }
           }
         ]
       }
@@ -106,6 +116,8 @@
           <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
           <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
           <li><a class="nav-link" href="youtube-calculator.html" data-i18n="nav.youtube">YouTube Calc</a></li>
+          <li><a class="nav-link" href="contractor-vs-employee.html" data-i18n="nav.contractor">Freelancer vs Job</a></li>
+          <li><a class="nav-link" href="compound-interest-calculator.html" data-i18n="nav.compound">Compound Interest</a></li>
           <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
           <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
           <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
@@ -142,7 +154,7 @@
             <span data-i18n="home.cta.primary">Calculate your freelance rate</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-secondary" href="#tools" data-i18n="home.cta.secondary">Browse all 6 free tools</a>
+          <a class="btn btn-secondary" href="#tools" data-i18n="home.cta.secondary">Browse all 8 free tools</a>
         </div>
         <ul class="trust-row">
           <li class="trust-item">
@@ -168,10 +180,10 @@
     <section class="section" id="tools" aria-labelledby="tools-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="tools-heading" data-i18n="home.tools.title">Four calculators, one clear answer each</h2>
+          <h2 id="tools-heading" data-i18n="home.tools.title">Six calculators, one clear answer each</h2>
           <p data-i18n="home.tools.p">Each tool is built around a single question a freelancer, small seller or creator actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.</p>
         </div>
-        <div class="tool-grid tool-grid--four">
+        <div class="tool-grid tool-grid--six">
           <a class="tool-card" href="hourly-to-salary.html">
             <span class="tool-icon tool-icon--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -212,6 +224,27 @@
             <h3 data-i18n="home.tool4.title">YouTube Revenue &amp; Script Timer</h3>
             <p data-i18n="home.tool4.p">Estimate YouTube ad revenue from daily or monthly views with niche RPM presets — and time a Korean or English script against the 60-second and 180-second Shorts limits.</p>
             <span class="card-link"><span data-i18n="home.tool4.link">Open YouTube tool</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="tool-card" href="contractor-vs-employee.html">
+            <span class="tool-icon tool-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 4 20M20 20l-4-16M6 9h12M5 15h14"/></svg>
+            </span>
+            <h3 data-i18n="home.tool5.title">Contractor vs Employee Take-Home</h3>
+            <p data-i18n="home.tool5.p">Put a salaried offer and a freelance rate side by side — salary, benefits, paid leave and tax against an hourly rate, expenses and self-paid insurance.</p>
+            <span class="card-link"><span data-i18n="home.tool5.link">Compare the two</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="tool-card" href="compound-interest-calculator.html">
+            <span class="tool-icon tool-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15c2-5 5-7 10-8"/></svg>
+            </span>
+            <h3 data-i18n="home.tool6.title">Compound Interest &amp; Savings Goal</h3>
+            <p data-i18n="home.tool6.p">See how a starting amount and monthly contributions grow at your return rate — with the after-tax balance and a year-by-year table.</p>
+            <span class="card-link"><span data-i18n="home.tool6.link">Project my savings</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
@@ -336,6 +369,14 @@
             <summary data-i18n="home.faq.q7">What does the YouTube Revenue &amp; Script Timer do?</summary>
             <p data-i18n="home.faq.a7">It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser.</p>
           </details>
+          <details>
+            <summary data-i18n="home.faq.q8">How do I compare a freelance rate with a salary offer?</summary>
+            <p data-i18n="home.faq.a8">Use the Contractor vs Employee calculator. It turns the job into take-home pay plus employer benefits and paid days off, and the freelance rate into take-home after expenses, self-paid insurance and tax — then shows the break-even hourly rate.</p>
+          </details>
+          <details>
+            <summary data-i18n="home.faq.q9">How does the compound interest calculator handle tax?</summary>
+            <p data-i18n="home.faq.a9">Enter your tax rate on gains and the calculator subtracts it once from the total interest at the end, alongside a year-by-year table showing contributions, interest and balance for every year.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -379,6 +420,8 @@
             <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
             <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
             <li><a href="youtube-calculator.html" data-i18n="footer.youtube">YouTube Revenue &amp; Script Timer</a></li>
+            <li><a href="contractor-vs-employee.html" data-i18n="footer.contractor">Contractor vs Employee Take-Home</a></li>
+            <li><a href="compound-interest-calculator.html" data-i18n="footer.compound">Compound Interest &amp; Savings Goal</a></li>
             <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
             <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
           </ul>

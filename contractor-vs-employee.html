@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="cv.meta.title">Contractor vs Employee Calculator: Take-Home Pay Compared — RatePuffin</title>
+  <meta name="description" content="Compare a salaried job with freelancing: salary, benefits, paid leave and tax against an hourly rate, expenses and self-paid insurance.">
+  <link rel="canonical" href="https://starandpine.github.io/contractor-vs-employee.html">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RatePuffin">
+  <meta property="og:title" content="Contractor vs Employee Calculator — RatePuffin">
+  <meta property="og:description" content="Compare a salaried job with freelancing: salary, benefits, paid leave and tax against an hourly rate, expenses and self-paid insurance.">
+  <meta property="og:url" content="https://starandpine.github.io/contractor-vs-employee.html">
+  <meta property="og:image" content="https://starandpine.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rp-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="contractor-calc.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038725310357440" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Contractor vs Employee Take-Home Calculator",
+      "url": "https://starandpine.github.io/contractor-vs-employee.html",
+      "description": "A free browser calculator that compares a salaried job with freelancing: salary, tax and payroll deductions, employer benefits and paid days off against hourly rate, billable hours, business expenses and self-paid insurance — plus the break-even hourly rate.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RatePuffin",
+        "url": "https://starandpine.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I compare a contractor rate with a salaried salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Convert both to a yearly total value and an effective hourly value. For the job, subtract tax and payroll deductions from salary and add employer benefits. For contracting, multiply rate by billable hours and weeks, subtract expenses and self-paid insurance, then apply tax. Divide each by the hours actually worked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the break-even hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the hourly rate a contractor must charge to end up with the same yearly value as the salaried job, after expenses, self-paid insurance and tax. In the worked example it is $81.37 an hour. Any rate above it leaves contracting ahead; below it, the job pays more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as employer benefits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything the employer pays on top of salary: its share of health insurance, retirement or 401(k) matching, bonuses, paid leave, equipment, training, meal or transport allowances and other perks. Add their yearly cash value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is tax different for contractors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Employees have income tax and their share of social insurance withheld from each payslip. Contractors usually pay income tax plus self-employment or social contributions themselves, often in instalments, and can usually deduct business expenses. Enter your combined effective rate on profit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do contractors get paid vacation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. When a contractor takes a day off, no client pays for it. That time shows up as fewer weeks worked per year, which is why the hourly rate must cover it. Enter weeks worked after unpaid time off and holidays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about risk and job security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This calculator compares money, not security. A salaried job usually brings notice periods, severance and unemployment benefits, while contracting brings irregular income, late payments and no such protections. Many people add a risk buffer to their target rate — or value the flexibility separately."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://starandpine.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contractor vs Employee Calculator",
+          "item": "https://starandpine.github.io/contractor-vs-employee.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="RatePuffin home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+          <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+          <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+          <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+          <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+        </svg>
+        <span class="brand-name">Rate<span>Puffin</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="hourly-to-salary.html" data-i18n="nav.hourly">Hourly ↔ Salary</a></li>
+          <li><a class="nav-link" href="freelance-rate.html" data-i18n="nav.freelance">Freelance Rate</a></li>
+          <li><a class="nav-link" href="margin-markup.html" data-i18n="nav.margin">Margin &amp; Markup</a></li>
+          <li><a class="nav-link" href="youtube-calculator.html" data-i18n="nav.youtube">YouTube Calc</a></li>
+          <li><a class="nav-link" href="contractor-vs-employee.html" aria-current="page" data-i18n="nav.contractor">Freelancer vs Job</a></li>
+          <li><a class="nav-link" href="compound-interest-calculator.html" data-i18n="nav.compound">Compound Interest</a></li>
+          <li><a class="nav-link" href="daily-finance-quiz.html" data-i18n="nav.quiz">Daily Quiz</a></li>
+          <li><a class="nav-link" href="money-personality-test.html" data-i18n="nav.archetype">Archetype Test</a></li>
+          <li><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to Korean" title="한국어로 보기">
+          <span data-lang-label>KO</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html" data-i18n="langNote.home">Home</a></li>
+            <li><span aria-current="page" data-i18n="cv.crumb">Contractor vs Employee Calculator</span></li>
+          </ol>
+        </nav>
+        <h1 data-i18n="cv.h1">Contractor vs Employee: Which Pays More?</h1>
+        <p class="lead" data-i18n="cv.lead">Put a job offer and a freelance rate side by side. Enter what a salary really includes — benefits, paid leave, deductions — and what contracting really costs, then see which one leaves you with more.</p>
+        <ul class="chip-row">
+          <li class="chip" data-i18n="cv.badge1">Side-by-side comparison</li>
+          <li class="chip" data-i18n="cv.badge2">Break-even hourly rate</li>
+          <li class="chip" data-i18n="cv.badge3">Bilingual EN / KO</li>
+        </ul>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container">
+        <p class="callout"><strong>JavaScript is turned off.</strong> The comparison calculator needs JavaScript to run. The formulas, worked example and FAQ below still explain the math, and no data is sent anywhere either way.</p>
+      </div>
+    </noscript>
+
+    <section class="calc-section" aria-labelledby="cv-calc-heading">
+      <div class="container">
+        <h2 id="cv-calc-heading" class="sr-only" data-i18n="cv.h1">Contractor vs Employee: Which Pays More?</h2>
+        <div class="calc-grid">
+          <form class="panel" id="cv-form" novalidate>
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>
+              <span data-i18n="cv.form.title">Your inputs</span>
+            </h3>
+
+            <p class="cv-group-title" data-i18n="cv.group.employee">Salaried job</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-emp-salary" data-i18n="cv.emp.salary">Gross annual salary</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix cv-cur-sym">$</span>
+                  <input id="cv-emp-salary" type="number" inputmode="decimal" min="0" step="1000" value="85000">
+                </div>
+                <span class="hint" data-i18n="cv.emp.salary.hint">Before tax and deductions.</span>
+              </div>
+              <div class="field">
+                <label for="cv-emp-tax" data-i18n="cv.emp.tax">Tax &amp; payroll deductions</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-emp-tax" type="number" inputmode="decimal" min="0" max="89" step="0.5" value="25">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="hint" data-i18n="cv.emp.tax.hint">Income tax plus your share of social insurance.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-emp-benefits" data-i18n="cv.emp.benefits">Employer benefits &amp; insurance</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix cv-cur-sym">$</span>
+                  <input id="cv-emp-benefits" type="number" inputmode="decimal" min="0" step="500" value="9500">
+                </div>
+                <span class="hint" data-i18n="cv.emp.benefits.hint">Employer health premium share, retirement match, perks.</span>
+              </div>
+              <div class="field">
+                <label for="cv-emp-pto" data-i18n="cv.emp.pto">Paid days off per year</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-emp-pto" type="number" inputmode="numeric" min="0" max="260" step="1" value="20">
+                  <span class="input-suffix" data-i18n="cv.field.days">days</span>
+                </div>
+                <span class="hint" data-i18n="cv.emp.pto.hint">Paid vacation plus public holidays, in days.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-emp-hours" data-i18n="cv.emp.hours">Hours per week</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-emp-hours" type="number" inputmode="decimal" min="1" max="112" step="1" value="40">
+                  <span class="input-suffix" data-i18n="cv.field.wk">h/wk</span>
+                </div>
+                <span class="hint" data-i18n="cv.emp.hours.hint">Your contracted working hours.</span>
+              </div>
+              <div class="field">
+                <label for="cv-currency" data-i18n="cv.currency">Currency</label>
+                <select id="cv-currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — Euro (€)</option>
+                  <option value="GBP">GBP — British pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar (CA$)</option>
+                  <option value="AUD">AUD — Australian dollar (A$)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="SGD">SGD — Singapore dollar (S$)</option>
+                </select>
+                <span class="hint" data-i18n="cv.currency.hint">Only changes the symbol shown.</span>
+              </div>
+            </div>
+
+            <p class="cv-group-title" data-i18n="cv.group.contractor">Contracting / freelancing</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-con-rate" data-i18n="cv.con.rate">Your hourly rate</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix cv-cur-sym">$</span>
+                  <input id="cv-con-rate" type="number" inputmode="decimal" min="0" step="1" value="85">
+                </div>
+                <span class="hint" data-i18n="cv.con.rate.hint">What you bill clients per hour.</span>
+              </div>
+              <div class="field">
+                <label for="cv-con-billable" data-i18n="cv.con.billable">Billable hours per week</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-con-billable" type="number" inputmode="decimal" min="1" max="112" step="1" value="30">
+                  <span class="input-suffix" data-i18n="cv.field.wk">h/wk</span>
+                </div>
+                <span class="hint" data-i18n="cv.con.billable.hint">Hours you can actually invoice.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-con-admin" data-i18n="cv.con.admin">Unpaid admin hours per week</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-con-admin" type="number" inputmode="decimal" min="0" max="112" step="1" value="8">
+                  <span class="input-suffix" data-i18n="cv.field.wk">h/wk</span>
+                </div>
+                <span class="hint" data-i18n="cv.con.admin.hint">Proposals, invoicing, learning — not billable.</span>
+              </div>
+              <div class="field">
+                <label for="cv-con-weeks" data-i18n="cv.con.weeks">Weeks worked per year</label>
+                <input id="cv-con-weeks" type="number" inputmode="numeric" min="1" max="52" step="1" value="47">
+                <span class="hint" data-i18n="cv.con.weeks.hint">52 minus unpaid time off and holidays.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cv-con-tax" data-i18n="cv.con.tax">Tax rate on profit</label>
+                <div class="input-wrap has-suffix">
+                  <input id="cv-con-tax" type="number" inputmode="decimal" min="0" max="89" step="0.5" value="28">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="hint" data-i18n="cv.con.tax.hint">Income tax plus self-employment contributions.</span>
+              </div>
+              <div class="field">
+                <label for="cv-con-expenses" data-i18n="cv.con.expenses">Business expenses per year</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix cv-cur-sym">$</span>
+                  <input id="cv-con-expenses" type="number" inputmode="decimal" min="0" step="250" value="5000">
+                </div>
+                <span class="hint" data-i18n="cv.con.expenses.hint">Software, equipment, fees, accounting.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cv-con-insurance" data-i18n="cv.con.insurance">Self-paid insurance &amp; benefits</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix cv-cur-sym">$</span>
+                <input id="cv-con-insurance" type="number" inputmode="decimal" min="0" step="250" value="8000">
+              </div>
+              <span class="hint" data-i18n="cv.con.insurance.hint">Health insurance, retirement — no employer share.</span>
+            </div>
+
+            <p class="form-error" id="cv-error" role="alert" hidden></p>
+          </form>
+
+          <section class="panel panel-result is-sticky" aria-labelledby="cv-result-heading">
+            <h3 class="panel-title" id="cv-result-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 2 5-6"/></svg>
+              <span data-i18n="cv.result.title">Your result</span>
+            </h3>
+            <div class="result-primary">
+              <span class="result-label" id="cv-primary-label"></span>
+              <strong class="result-value" id="cv-primary-value">—</strong>
+              <p class="result-sub" id="cv-primary-sub"></p>
+            </div>
+            <div class="stat-grid" id="cv-stats"></div>
+            <ul class="breakdown" id="cv-breakdown" aria-label="Annual money flow comparison" data-i18n-aria-label="cv.res.bdAria"></ul>
+            <p class="result-meta" data-i18n="cv.res.meta">Estimates only — tax, benefit and insurance rules differ by country. The break-even rate assumes expenses and insurance are tax-deductible.</p>
+            <div class="copy-row">
+              <button class="btn btn-secondary btn-sm" type="button" id="cv-copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="cv.copy">Copy results</span>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="reset" form="cv-form" data-i18n="cv.reset">Reset to defaults</button>
+            </div>
+            <p class="copy-status" id="cv-copy-status" role="status" aria-live="polite"></p>
+
+            <aside class="gum-cta" aria-label="Freelance Rate &amp; Tax Toolkit">
+              <p class="gum-eyebrow" data-i18n="gum.eyebrow">Paid toolkit</p>
+              <h4 class="gum-title" data-i18n="gum.title">Freelance Rate &amp; Tax Toolkit — $9</h4>
+              <p class="gum-text" data-i18n="gum.p">A year-round spreadsheet system to track rates, expenses, taxes and invoices — the paid big sibling of these free calculators.</p>
+              <a class="btn btn-primary btn-sm gum-btn" href="https://ratepuffin.gumroad.com/" target="_blank" rel="noopener sponsored">
+                <span data-i18n="gum.btn">View the toolkit on Gumroad</span>
+              </a>
+              <p class="gum-note" data-i18n="gum.note">Not financial/tax advice · digital template</p>
+            </aside>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="guide-heading">
+      <div class="container content-wrap prose">
+        <h2 id="guide-heading" data-i18n="cv.guide.h2a">How to compare a contractor rate with an employee salary</h2>
+        <p data-i18n="cv.guide.p1">A salary and an hourly rate cannot be compared as they are. A salaried job comes with employer-paid insurance, a retirement match, paid days off and a predictable paycheque. Contracting comes with a higher headline rate but no paid leave, no employer benefits and a bill for your own insurance. The only fair comparison is the total value of each option over a year — and the effective value of each hour you actually work.</p>
+        <p data-i18n="cv.guide.p2">This calculator turns both offers into the same units: money kept after tax, plus benefits, divided by hours worked.</p>
+
+        <h3 data-i18n="cv.guide.stepsTitle">Step by step</h3>
+        <ol>
+          <li data-i18n="cv.guide.step1">Salaried value. Take the gross salary, subtract tax and payroll deductions, then add the value of employer benefits and insurance. That is the cash and benefits you receive for the year.</li>
+          <li data-i18n="cv.guide.step2">Paid days off. Subtract paid vacation and public holidays from the 260 working days in a year to see how many hours the job really asks of you — and what the paid leave is worth.</li>
+          <li data-i18n="cv.guide.step3">Contract value. Multiply your hourly rate by billable hours per week and weeks worked. Subtract business expenses and self-paid insurance, then tax on what is left.</li>
+          <li data-i18n="cv.guide.step4">Hours worked. For contracting, add admin hours to billable hours — proposals, invoicing and learning are real work even though no client pays for them.</li>
+          <li data-i18n="cv.guide.step5">Compare. The difference in yearly value shows which option pays more; the break-even hourly rate shows exactly what you would need to charge to match the job.</li>
+        </ol>
+
+        <h3 data-i18n="cv.guide.formulaTitle">The formula</h3>
+        <pre class="formula"><code data-i18n="cv.guide.formula">EMPLOYEE
+net cash         = salary × (1 − tax rate)
+total value      = net cash + employer benefits
+working days     = 260 − paid days off
+hours worked     = hours/week × working days ÷ 5
+hourly value     = total value ÷ hours worked
+
+CONTRACTOR
+revenue          = hourly rate × billable hours/week × weeks worked
+taxable profit   = revenue − business expenses − self-paid insurance
+take-home        = taxable profit × (1 − tax rate)
+hours worked     = (billable + admin hours) × weeks worked
+hourly take-home = take-home ÷ hours worked
+
+BREAK-EVEN RATE
+break-even = (total value ÷ (1 − contractor tax) + expenses + insurance)
+             ÷ billable hours per year</code></pre>
+
+        <h3 data-i18n="cv.guide.exampleTitle">A worked example</h3>
+        <p data-i18n-html="cv.guide.example">Say a job pays <strong>$85,000</strong> with a <strong>25%</strong> combined tax and payroll rate, <strong>$9,500</strong> of employer benefits and <strong>20</strong> paid days off for <strong>40</strong> hours a week. Take-home cash is $63,750, so the job's total value is $73,250. After 20 paid days off you work 240 days, or 1,920 hours — an effective <strong>$38.15</strong> an hour. Now say you bill <strong>$85</strong> an hour for <strong>30</strong> billable hours a week over <strong>47</strong> weeks, with 8 admin hours, $5,000 of expenses, $8,000 of self-paid insurance and a 28% tax rate. Revenue is $119,850, taxable profit $106,850 and take-home <strong>$76,932</strong> — about <strong>$43.08</strong> per hour worked (1,786 hours). Contracting comes out about <strong>$3,682</strong> ahead, and the break-even rate is <strong>$81.37</strong> an hour.</p>
+
+        <h3 data-i18n="cv.guide.tableTitle">What each side carries</h3>
+        <div class="table-wrap cv-table-wrap">
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="cv.guide.th.item">Item</th>
+                <th scope="col" data-i18n="cv.guide.th.emp">Salaried job</th>
+                <th scope="col" data-i18n="cv.guide.th.con">Contractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.tax.i">Income tax &amp; social contributions</th>
+                <td data-i18n="cv.guide.t.tax.e">Withheld from every payslip</td>
+                <td data-i18n="cv.guide.t.tax.c">You set it aside and pay it yourself</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.health.i">Health insurance</th>
+                <td data-i18n="cv.guide.t.health.e">Employer pays part of the premium</td>
+                <td data-i18n="cv.guide.t.health.c">You pay the full premium</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.retire.i">Retirement</th>
+                <td data-i18n="cv.guide.t.retire.e">Employer match is common</td>
+                <td data-i18n="cv.guide.t.retire.c">You fund it yourself</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.leave.i">Paid leave</th>
+                <td data-i18n="cv.guide.t.leave.e">Vacation and public holidays are paid</td>
+                <td data-i18n="cv.guide.t.leave.c">Days off are unpaid — fewer billable weeks</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.gear.i">Equipment &amp; software</th>
+                <td data-i18n="cv.guide.t.gear.e">Usually provided</td>
+                <td data-i18n="cv.guide.t.gear.c">A business expense you deduct</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.stable.i">Income stability</th>
+                <td data-i18n="cv.guide.t.stable.e">Predictable monthly pay</td>
+                <td data-i18n="cv.guide.t.stable.c">Varies with clients and late payments</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cv.guide.t.protect.i">Job protections</th>
+                <td data-i18n="cv.guide.t.protect.e">Notice, severance, unemployment benefits</td>
+                <td data-i18n="cv.guide.t.protect.c">None — build your own buffer</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 data-i18n="cv.guide.tipsTitle">What people forget</h3>
+        <ul>
+          <li data-i18n="cv.guide.tips.1">Count admin time. A freelancer who bills 30 of 40 hours is already earning 25% less per hour worked than the timesheet suggests.</li>
+          <li data-i18n="cv.guide.tips.2">Price unpaid vacation. Contractors work fewer billable weeks, so the hourly rate has to carry the time off.</li>
+          <li data-i18n="cv.guide.tips.3">Compare insurance like for like. Employer health cover and retirement matches are real money — add them to the salaried side.</li>
+          <li data-i18n="cv.guide.tips.4">Add a buffer for risk. Irregular income, late invoices and no unemployment insurance are worth a margin on your rate.</li>
+          <li data-i18n="cv.guide.tips.5">Check the break-even rate before negotiating. If the offer is below it, you know exactly how much room you need.</li>
+        </ul>
+
+        <div class="callout">
+          <p data-i18n="cv.guide.callout">This comparison is an estimate for planning. Tax rules, social insurance, benefits and employment law differ by country and by contract. Confirm important figures with a qualified accountant or tax professional.</p>
+        </div>
+
+        <h2 id="faq" data-i18n="cv.faq.title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary data-i18n="cv.faq.q1">How do I compare a contractor rate with a salaried salary?</summary>
+            <p data-i18n="cv.faq.a1">Convert both to a yearly total value and an effective hourly value. For the job, subtract tax and payroll deductions from salary and add employer benefits. For contracting, multiply rate by billable hours and weeks, subtract expenses and self-paid insurance, then apply tax. Divide each by the hours actually worked.</p>
+          </details>
+          <details>
+            <summary data-i18n="cv.faq.q2">What is the break-even hourly rate?</summary>
+            <p data-i18n="cv.faq.a2">It is the hourly rate a contractor must charge to end up with the same yearly value as the salaried job, after expenses, self-paid insurance and tax. In the worked example it is $81.37 an hour. Any rate above it leaves contracting ahead; below it, the job pays more.</p>
+          </details>
+          <details>
+            <summary data-i18n="cv.faq.q3">What counts as employer benefits?</summary>
+            <p data-i18n="cv.faq.a3">Anything the employer pays on top of salary: its share of health insurance, retirement or 401(k) matching, bonuses, paid leave, equipment, training, meal or transport allowances and other perks. Add their yearly cash value.</p>
+          </details>
+          <details>
+            <summary data-i18n="cv.faq.q4">How is tax different for contractors?</summary>
+            <p data-i18n="cv.faq.a4">Employees have income tax and their share of social insurance withheld from each payslip. Contractors usually pay income tax plus self-employment or social contributions themselves, often in instalments, and can usually deduct business expenses. Enter your combined effective rate on profit.</p>
+          </details>
+          <details>
+            <summary data-i18n="cv.faq.q5">Do contractors get paid vacation?</summary>
+            <p data-i18n="cv.faq.a5">No. When a contractor takes a day off, no client pays for it. That time shows up as fewer weeks worked per year, which is why the hourly rate must cover it. Enter weeks worked after unpaid time off and holidays.</p>
+          </details>
+          <details>
+            <summary data-i18n="cv.faq.q6">What about risk and job security?</summary>
+            <p data-i18n="cv.faq.a6">This calculator compares money, not security. A salaried job usually brings notice periods, severance and unemployment benefits, while contracting brings irregular income, late payments and no such protections. Many people add a risk buffer to their target rate — or value the flexibility separately.</p>
+          </details>
+        </div>
+
+        <h2 id="related" data-i18n="cv.ui.related">Related calculators</h2>
+        <div class="related-grid related-grid--three">
+          <a class="related-card" href="freelance-rate.html">
+            <span class="tool-icon tool-icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.freelance">Freelance Rate Calculator</h3>
+              <p data-i18n="cv.rel.p1">Work backwards from the take-home pay you want to the hourly rate you need.</p>
+              <span class="card-link"><span data-i18n="cv.rel.l">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="related-card" href="compound-interest-calculator.html">
+            <span class="tool-icon tool-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15c2-5 5-7 10-8"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.compound">Compound Interest &amp; Savings Goal</h3>
+              <p data-i18n="cv.rel.p2">Project how savings and monthly contributions grow with compound interest.</p>
+              <span class="card-link"><span data-i18n="cv.rel.l">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="related-card" href="hourly-to-salary.html">
+            <span class="tool-icon tool-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="footer.hourly">Hourly ↔ Salary Converter</h3>
+              <p data-i18n="cv.rel.p3">Convert an hourly wage into daily, weekly, monthly and annual pay.</p>
+              <span class="card-link"><span data-i18n="cv.rel.l">Open calculator</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="RatePuffin home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="15" fill="#1d4ed8"/>
+              <circle cx="29" cy="35" r="16" fill="#f8fafc"/>
+              <path d="M13 33c1.2-10.5 7.6-17 16-17s14.8 6.5 16 17c-4.3-4.3-9.7-6.6-16-6.6S17.3 28.7 13 33z" fill="#0f172a"/>
+              <circle cx="34" cy="32" r="2.2" fill="#0f172a"/>
+              <path d="M43 30.5 61 37l-18 7.5z" fill="#fb923c"/>
+            </svg>
+            <span class="brand-name">Rate<span>Puffin</span></span>
+          </a>
+          <p data-i18n="footer.brand">Free, private calculators and plain-English guides for freelancers, remote workers and small online sellers.</p>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.tools">Tools</h2>
+          <ul class="footer-links">
+            <li><a href="hourly-to-salary.html" data-i18n="footer.hourly">Hourly ↔ Salary Converter</a></li>
+            <li><a href="freelance-rate.html" data-i18n="footer.freelance">Freelance Rate Calculator</a></li>
+            <li><a href="margin-markup.html" data-i18n="footer.margin">Margin vs Markup &amp; Discount</a></li>
+            <li><a href="youtube-calculator.html" data-i18n="footer.youtube">YouTube Revenue &amp; Script Timer</a></li>
+            <li><a href="contractor-vs-employee.html" data-i18n="footer.contractor">Contractor vs Employee Take-Home</a></li>
+            <li><a href="compound-interest-calculator.html" data-i18n="footer.compound">Compound Interest &amp; Savings Goal</a></li>
+            <li><a href="daily-finance-quiz.html" data-i18n="footer.quiz">Daily Finance &amp; Logic Quiz</a></li>
+            <li><a href="money-personality-test.html" data-i18n="footer.archetype">Global Financial Archetype Test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.company">Company</h2>
+          <ul class="footer-links">
+            <li><a href="about.html" data-i18n="footer.about">About</a></li>
+            <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 RatePuffin. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Calculators run in your browser. Results are estimates, not financial, tax or legal advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

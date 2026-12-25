@@ -35,6 +35,8 @@
     'nav.freelance': { en: 'Freelance Rate', ko: '프리랜서 단가' },
     'nav.margin': { en: 'Margin & Markup', ko: '마진·마크업' },
     'nav.youtube': { en: 'YouTube Calc', ko: '유튜브 계산기' },
+    'nav.contractor': { en: 'Freelancer vs Job', ko: '프리랜서 vs 정규직' },
+    'nav.compound': { en: 'Compound Interest', ko: '복리 계산기' },
     'nav.quiz': { en: 'Daily Quiz', ko: '오늘의 퀴즈' },
     'nav.archetype': { en: 'Archetype Test', ko: '머니 성향 테스트' },
     'nav.about': { en: 'About', ko: '소개' },
@@ -55,6 +57,8 @@
     'footer.freelance': { en: 'Freelance Rate Calculator', ko: '프리랜서 단가 계산기' },
     'footer.margin': { en: 'Margin vs Markup & Discount', ko: '마진 vs 마크업·할인율' },
     'footer.youtube': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 예상 수익·대본 시간 계산기' },
+    'footer.contractor': { en: 'Contractor vs Employee Take-Home', ko: '프리랜서 vs 정규직 실수령 비교' },
+    'footer.compound': { en: 'Compound Interest & Savings Goal', ko: '복리·목표 저축 계산기' },
     'footer.quiz': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
     'footer.archetype': { en: 'Global Financial Archetype Test', ko: '글로벌 머니 성향 테스트' },
     'footer.company': { en: 'Company', ko: '회사 정보' },
@@ -75,7 +79,17 @@
     'langNote.home': { en: 'Home', ko: '홈' },
     'langNote.quiz': { en: 'Daily Finance & Logic Quiz', ko: '오늘의 금융·논리 퀴즈' },
     'langNote.archetype': { en: 'Money Personality Test', ko: '머니 성향 테스트' },
-    'langNote.youtube': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 수익·대본 시간 계산기' }
+    'langNote.youtube': { en: 'YouTube Revenue & Script Timer', ko: '유튜브 수익·대본 시간 계산기' },
+    'langNote.contractor': { en: 'Contractor vs Employee', ko: '프리랜서 vs 정규직 비교' },
+    'langNote.compound': { en: 'Compound Interest Calculator', ko: '복리 계산기' },
+    'gum.eyebrow': { en: 'Paid toolkit', ko: '유료 툴킷' },
+    'gum.title': { en: 'Freelance Rate & Tax Toolkit ($9)', ko: 'Freelance Rate & Tax Toolkit ($9)' },
+    'gum.p': {
+      en: 'A year-round spreadsheet system to track rates, expenses, taxes and invoices — the paid big sibling of these free calculators.',
+      ko: '단가·경비·세금·인보이스를 1년 내내 기록·추적하는 스프레드시트 툴킷 — 이 무료 계산기들의 유료 상위 버전입니다.'
+    },
+    'gum.btn': { en: 'View the toolkit on Gumroad', ko: 'Gumroad에서 툴킷 보기' },
+    'gum.note': { en: 'Not financial/tax advice · digital template', ko: '재무·세무 자문 아님 · 디지털 템플릿' }
   };
 
   /* ------------------------------------------------------------------------
@@ -90,12 +104,12 @@
       ko: 'RatePuffin은 시급, 목표 실수령액, 제품 원가를 실제로 받을 수 있는 숫자로 바꿔 줍니다. 가입도, 스프레드시트도 필요 없고, 입력한 값은 브라우저 밖으로 나가지 않습니다.'
     },
     'home.cta.primary': { en: 'Calculate your freelance rate', ko: '프리랜서 단가 계산하기' },
-    'home.cta.secondary': { en: 'Browse all 6 free tools', ko: '무료 도구 6개 둘러보기' },
+    'home.cta.secondary': { en: 'Browse all 8 free tools', ko: '무료 도구 8개 둘러보기' },
     'home.trust.1': { en: '100% free', ko: '100% 무료' },
     'home.trust.2': { en: 'No account needed', ko: '회원가입 불필요' },
     'home.trust.3': { en: 'Runs entirely in your browser', ko: '브라우저에서만 실행' },
     'home.trust.4': { en: 'Formulas shown on every page', ko: '모든 페이지에 계산 공식 공개' },
-    'home.tools.title': { en: 'Four calculators, one clear answer each', ko: '도구 하나에 답 하나, 명확한 계산기 넷' },
+    'home.tools.title': { en: 'Six calculators, one clear answer each', ko: '도구 하나에 답 하나, 명확한 계산기 여섯' },
     'home.tools.p': {
       en: 'Each tool is built around a single question a freelancer, small seller or creator actually asks — with the formula, a worked example and an FAQ underneath, so you can check the number yourself.',
       ko: '프리랜서·소규모 판매자·크리에이터가 실제로 묻는 질문 하나에 초점을 맞춘 도구입니다. 공식과 예시, FAQ를 함께 실어 직접 숫자를 검산할 수 있습니다.'
@@ -124,6 +138,18 @@
       ko: '니치별 RPM 프리셋으로 하루·월 조회수의 유튜브 광고 수익을 추정하고, 한국어·영어 대본이 쇼츠 60초·180초 기준에 들어가는지 확인하세요.'
     },
     'home.tool4.link': { en: 'Open YouTube tool', ko: '유튜브 도구 열기' },
+    'home.tool5.title': { en: 'Contractor vs Employee Take-Home', ko: '프리랜서 vs 정규직 실수령 비교' },
+    'home.tool5.p': {
+      en: 'Put a salaried offer and a freelance rate side by side — salary, benefits, paid leave and tax against an hourly rate, expenses and self-paid insurance.',
+      ko: '정규직 제안과 프리랜서 단가를 나란히 놓고 연봉·복리후생·유급휴가·세금과 시급·경비·자가 보험료를 비교합니다.'
+    },
+    'home.tool5.link': { en: 'Compare the two', ko: '둘을 비교하기' },
+    'home.tool6.title': { en: 'Compound Interest & Savings Goal', ko: '복리·목표 저축 계산기' },
+    'home.tool6.p': {
+      en: 'See how a starting amount and monthly contributions grow at your return rate — with the after-tax balance and a year-by-year table.',
+      ko: '초기 원금과 월 납입액이 수익률에 따라 얼마나 불어나는지 세후 최종 잔액과 연도별 표로 확인하세요.'
+    },
+    'home.tool6.link': { en: 'Project my savings', ko: '저축 늘려보기' },
     'home.games.title': { en: 'Play, share, and come back tomorrow', ko: '오늘 풀고, 공유하고, 내일 다시 오세요' },
     'home.games.p': {
       en: 'Two free interactive tools built for sharing: a five-question daily finance quiz with a Wordle-style emoji grid, and a seven-question money personality test with an archetype card. Both run entirely in your browser.',
@@ -215,6 +241,16 @@
     'home.faq.a7': {
       en: 'It estimates YouTube ad revenue from daily or monthly views using niche RPM presets (with the 55/45 creator split shown), and it times a Korean or English script against the 60-second and 180-second Shorts limits. Both tools run entirely in your browser.',
       ko: '니치별 RPM 프리셋으로 하루·월 조회수의 유튜브 광고 수익을 추정하고(크리에이터 55% 분담 표시), 한국어·영어 대본이 쇼츠 60초·180초 기준에 들어가는지 계산합니다. 두 도구 모두 브라우저에서만 실행됩니다.'
+    },
+    'home.faq.q8': { en: 'How do I compare a freelance rate with a salary offer?', ko: '프리랜서 단가와 연봉 제안은 어떻게 비교하나요?' },
+    'home.faq.a8': {
+      en: 'Use the Contractor vs Employee calculator. It turns the job into take-home pay plus employer benefits and paid days off, and the freelance rate into take-home after expenses, self-paid insurance and tax — then shows the break-even hourly rate.',
+      ko: '프리랜서 vs 정규직 비교 계산기를 쓰면 됩니다. 정규직은 실수령액에 회사 복리후생과 유급 휴가를 더하고, 프리랜서는 경비·자가 보험료·세금을 뺀 순수령으로 바꿔 손익분기 시급까지 보여 줍니다.'
+    },
+    'home.faq.q9': { en: 'How does the compound interest calculator handle tax?', ko: '복리 계산기는 세금을 어떻게 반영하나요?' },
+    'home.faq.a9': {
+      en: 'Enter your tax rate on gains and the calculator subtracts it once from the total interest at the end, alongside a year-by-year table showing contributions, interest and balance for every year.',
+      ko: '이익에 대한 세율을 입력하면 마지막에 총이자에서 한 번 차감하며, 매년의 납입액·이자·잔액을 보여 주는 연도별 표도 함께 제공합니다.'
     },
     'home.cta.title': { en: 'Ready to price your work properly?', ko: '이제 내 일의 값어치를 제대로 매겨 볼까요?' },
     'home.cta.p': { en: 'Start with the take-home pay you actually need, then work backwards.', ko: '정말 필요한 실수령액에서 시작해 거꾸로 계산해 보세요.' },
@@ -345,6 +381,8 @@
       var links = [
         ['index.html', 'langNote.home'],
         ['youtube-calculator.html', 'langNote.youtube'],
+        ['contractor-vs-employee.html', 'langNote.contractor'],
+        ['compound-interest-calculator.html', 'langNote.compound'],
         ['daily-finance-quiz.html', 'langNote.quiz'],
         ['money-personality-test.html', 'langNote.archetype']
       ];
